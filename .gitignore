@@ -1,0 +1,3 @@
+# Arquivos de ambiente e credenciais (NUNCA envie para o Git)
+.env
+/prompts

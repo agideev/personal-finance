@@ -1,0 +1,17 @@
+{
+  "name": "personalfinance",
+  "version": "1.0.0",
+  "description": "| Campo       | Tipo         | Descrição                            |\r |-------------|--------------|--------------------------------------|\r | id          | INT          | Auto incremento (PK)                 |\r | name        | VARCHAR(100) | Nome completo do estudante           |\r | email       | VARCHAR(100) | E-mail do estudante                  |\r | password    | VARCHAR(255) | Senha do estudante (hash)            |\r | is_admin    | BOOLEAN      | Indica se o usuário é administrador  |\r | created_at  | TIMESTAMP    | Data de criação do registro          |\r | updated_at  | TIMESTAMP    | Data da última atualização           |",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

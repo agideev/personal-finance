@@ -1,0 +1,35 @@
+#top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background-color: #22c55e;
+  z-index: 99999;
+  box-shadow: 0 0 10px #22c55e, 0 0 5px #22c55e;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Animação contínua e suave de preenchimento (0% a 92%) */
+#top-loader.loading {
+  opacity: 1;
+  animation: smoothFill 3.5s cubic-bezier(0.1, 0.6, 0.1, 1) forwards;
+}
+
+/* Completa os 100% rapidamente e desaparece */
+#top-loader.done {
+  animation: none;
+  width: 100%;
+  opacity: 0;
+  transition: width 0.2s linear, opacity 0.3s ease 0.2s;
+}
+
+/* Estágios de progressão para simular o carregamento real */
+@keyframes smoothFill {
+  0% { width: 0%; }
+  25% { width: 40%; }
+  60% { width: 75%; }
+  85% { width: 88%; }
+  100% { width: 93%; }
+}

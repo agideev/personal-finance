@@ -47,6 +47,14 @@ class Router {
         self::$notFoundHandler = $callback;
     }
 
+    /**
+     * Retorna a URI/rota atual acessada pela requisição (com barra inicial)
+     */
+    public static function current(): string {
+        $url = isset($_GET['url']) ? self::normalize($_GET['url']) : '';
+        return '/' . $url;
+    }
+
     public static function run(): void {
         // Captura URL "limpa" enviada pelo .htaccess para ?url=...
         $url = isset($_GET['url']) ? self::normalize($_GET['url']) : '';

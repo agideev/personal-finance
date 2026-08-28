@@ -9,7 +9,10 @@ class IncomeController
         $incomeModel = new Income();
         $incomes = $incomeModel->getByUserId($user_id);
 
-        return view('incomes/index', ['incomes' => $incomes]);
+        return view('incomes/index', [
+            'title'   => 'Receitas - Personal Finance',
+            'incomes' => $incomes
+        ]);
     }
 
     public function create()
@@ -18,13 +21,31 @@ class IncomeController
         $categoryModel = new Category();
         $categories  = $categoryModel->findBy(['user_id' => $user_id, 'type' => 'income']);
 
-        return view('incomes/create', ['categories' => $categories]);
+        return view('incomes/create', [
+            'title'      => 'Nova Receita - Personal Finance',
+            'categories' => $categories
+        ]);
     }
     public function store()
     {
         $data = post(['amount', 'description', 'category_id',]);
         $data['amount'] = (float)$data['amount'];
         $data['user_id'] = Auth::id();
+
+        $validator = new Validator($data);
+        $validator->validate([
+            'amount'      => 'required|numeric|min:0.01',
+            'description' => 'min:3|max:255',
+            'category_id' => 'required|numeric'
+        ], [
+            'amount'      => 'Valor',
+            'description' => 'Descrição',
+            'category_id' => 'Categoria'
+        ]);
+
+        if ($validator->fails()) {
+            return response(false, $validator->getFirstError(), [], 422);
+        }
 
         $mt = (int) $data['amount'];
 
@@ -41,15 +62,33 @@ class IncomeController
 
         $incomeModel = new Income();
         $income = $incomeModel->find($id);
-        $income['categories'] = $categories;
-        return view('incomes/edit', $income);
+
+        return view('incomes/edit', array_merge($income, [
+            'title'      => 'Editar Receita - Personal Finance',
+            'categories' => $categories
+        ]));
     }
     public function update()
     {
-        $data = post(['id', 'category_id', 'amount', 'name', 'description']);
+        $data = post(['id', 'category_id', 'amount', 'description']);
         $data['amount'] = (float)$data['amount'];
         $id = $data['id'];
         unset($data['id']);
+
+        $validator = new Validator($data);
+        $validator->validate([
+            'amount'      => 'required|numeric|min:0.01',
+            'description' => 'required|min:3|max:255',
+            'category_id' => 'required|numeric'
+        ], [
+            'amount'      => 'Valor',
+            'description' => 'Descrição',
+            'category_id' => 'Categoria'
+        ]);
+
+        if ($validator->fails()) {
+            return response(false, $validator->getFirstError(), [], 422);
+        }
 
         $incomeModel = new Income();
         $income = $incomeModel->update($id, $data);

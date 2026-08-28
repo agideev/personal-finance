@@ -106,11 +106,17 @@ if (!function_exists('view')) {
      * @param string $view Nome da view
      * @param array $data Dados passados para a view
      */
-    function view(string $view, array $data = []): void
+    function view(string $view, array $data = [], string $layout = 'main'): void
     {
         extract($data, EXTR_SKIP);
 
-        require_once "app/Views/{$view}.php";
+        // 1. Inicia o buffer de saída e carrega a view específica
+        ob_start();
+        require "app/Views/{$view}.php";
+        $content = ob_get_clean();
+
+        // 2. Carrega o layout principal contendo a variável $content
+        require "app/Views/layouts/{$layout}.php";
     }
 }
 

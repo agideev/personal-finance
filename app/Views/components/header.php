@@ -128,7 +128,7 @@
 
 <!-- Compensação do espaço do header fixo -->
 <div class="h-16 md:h-20"></div>
-<div id="top-loader"></div>
+<!-- <div id="top-loader"></div> -->
 
 <!-- Script para controle do menu mobile -->
 <script>

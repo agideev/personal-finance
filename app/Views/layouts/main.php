@@ -3,7 +3,8 @@
  * @param string $title Título da página.
  */
 ?>
-
+<!DOCTYPE html>
+<html lang="pt">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,6 +20,8 @@
     <link rel="stylesheet" href="<?=url('/assets/css/output.css')?>">
     <!-- Nao use: tailwind.config -->
 
+    <link rel="icon" type="image/x-icon" href="<?=url('/assets/img/favicon.ico')?>">
+
     <!-- Ionicons -->
     <script type="module" src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js"></script>
@@ -29,7 +32,28 @@
         }
     </style>
 
-    <link rel="stylesheet" href="<?=url('/assets/css/loader.css')?>">
-    <script src="<?=url('/assets/js/loader.js')?>" defer></script>
+    <script src="<?=url('/assets/js/ajax-form.js')?>" defer></script>
 
 </head>
+<body>
+
+    <!-- HEADER -->
+    <?php
+        if(Router::current() != '/register' && Router::current() != '/login'){
+            components('header');
+        }
+    ?>
+
+    <!-- CONTENT -->
+    <main class="container">
+        <!-- O conteúdo específico de cada página entra aqui -->
+        <?= $content ?>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+    </footer>
+
+</body>
+</html>

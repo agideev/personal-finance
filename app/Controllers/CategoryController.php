@@ -4,7 +4,6 @@ class CategoryController
 {
     public function index()
     {
-
         $user_id = Auth::id();
 
         $categoryModel = new Category();
@@ -13,17 +12,33 @@ class CategoryController
         $categories_expenses = $categoryModel->findBy(['user_id' => $user_id, 'type' => 'expense']);
 
         return view('categories/index', [
+            'title'               => 'Categorias - Personal Finance',
             'categories_incomes'  => $categories_incomes,
             'categories_expenses' => $categories_expenses,
         ]);
     }
     public function create()
     {
-        return view('categories/create');
+        return view('categories/create', [
+            'title' => 'Nova Categoria - Personal Finance'
+        ]);
     }
     public function store()
     {
         $data = post(['name', 'type']);
+
+        $validator = new Validator($data);
+        $validator->validate([
+            'name' => 'required|min:3|max:100',
+            'type' => 'required'
+        ], [
+            'name' => 'Nome',
+            'type' => 'Tipo'
+        ]);
+
+        if ($validator->fails()) {
+            return response(false, $validator->getFirstError(), [], 422);
+        }
         $data['user_id'] = Auth::id();
 
         $categoryModel = new Category();
@@ -36,7 +51,10 @@ class CategoryController
     {
         $categoryModel = new Category();
         $category = $categoryModel->find($id);
-        return view('categories/edit', $category);
+
+        return view('categories/edit', array_merge($category, [
+            'title' => 'Editar Categoria - Personal Finance'
+        ]));
     }
 
     public function update()
@@ -44,6 +62,19 @@ class CategoryController
         $data = post(['id', 'name', 'type']);
         $id = $data['id'];
         unset($data['id']);
+
+        $validator = new Validator($data);
+        $validator->validate([
+            'name' => 'required|min:3|max:100',
+            'type' => 'required'
+        ], [
+            'name' => 'Nome',
+            'type' => 'Tipo'
+        ]);
+
+        if ($validator->fails()) {
+            return response(false, $validator->getFirstError(), [], 422);
+        }
 
         $categoryModel = new Category();
         $categoryModel->update($id, $data);

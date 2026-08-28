@@ -7,7 +7,11 @@ class ExpenseController
         $user_id = Auth::id();
         $expenseModel = new Expense();
         $expenses = $expenseModel->getByUserId($user_id);
-        return view('expenses/index', ['expenses' => $expenses]);
+
+        return view('expenses/index', [
+            'title'    => 'Despesas - Personal Finance',
+            'expenses' => $expenses
+        ]);
     }
 
     public function create()
@@ -16,13 +20,31 @@ class ExpenseController
         $categoryModel = new Category();
         $categories  = $categoryModel->findBy(['user_id' => $user_id, 'type' => 'expense']);
 
-        return view('expenses/create', ['categories' => $categories]);
+        return view('expenses/create', [
+            'title'      => 'Nova Despesa - Personal Finance',
+            'categories' => $categories
+        ]);
     }
     public function store()
     {
-        $data = post(['amount', 'description', 'category_id',]);
+        $data = post(['amount', 'description', 'category_id']);
         $data['amount'] = (float)$data['amount'];
         $data['user_id'] = Auth::id();
+
+        $validator = new Validator($data);
+        $validator->validate([
+            'amount'      => 'required|numeric|min:0.01',
+            'description' => 'min:3|max:255',
+            'category_id' => 'required|numeric'
+        ], [
+            'amount'      => 'Valor',
+            'description' => 'Descrição',
+            'category_id' => 'Categoria'
+        ]);
+
+        if ($validator->fails()) {
+            return response(false, $validator->getFirstError(), [], 422);
+        }
 
         $mt = (int) $data['amount'];
 
@@ -40,7 +62,9 @@ class ExpenseController
         $expenseModel = new Expense();
         $expense = $expenseModel->find($id);
         $expense['categories'] = $categories;
-        return view('expenses/edit', $expense);
+        return view('expenses/edit', array_merge($expense, [
+            'title' => 'Editar Despesa - Personal Finance'
+        ]));
     }
     public function update()
     {

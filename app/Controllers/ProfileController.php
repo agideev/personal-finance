@@ -2,7 +2,6 @@
 
 class ProfileController
 {
-    // GET
     public function index()
     {
         $user_id = SessionManager::get('user_id');
@@ -10,7 +9,10 @@ class ProfileController
         $userModel = new User();
         $user = $userModel->find($user_id);
 
-        return view('profile/index', ['user' => $user]);
+        return view('profile/index', [
+            'title' => 'Perfil - Personal Finance',
+            'user'  => $user
+        ]);
     }
 
     // GET
@@ -21,7 +23,9 @@ class ProfileController
         $userModel = new User();
         $user = $userModel->find($user_id);
 
-        return view('profile/edit', $user);
+        return view('profile/edit', array_merge($user, [
+            'title' => 'Editar Perfil - Personal Finance'
+        ]));
     }
 
     // POST
@@ -62,10 +66,11 @@ class ProfileController
         }
     }
 
-    // GET
     public function editPassword()
     {
-        return view('profile/password');
+        return view('profile/password', [
+            'title' => 'Alterar Senha - Personal Finance'
+        ]);
     }
 
     // POST

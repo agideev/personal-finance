@@ -25,6 +25,7 @@ class DashboardController
 
         // Disponibiliza os dados para a View
         return view('dashboard/index', [
+            'title'       => 'Dashboard - Personal Finance',
             'sumIncomes'  => $sumIncomes,
             'sumExpenses' => $sumExpenses,
             'balance'     => $balance,

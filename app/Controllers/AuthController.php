@@ -3,10 +3,11 @@
 
 class AuthController
 {
-    // GET
     public function login()
     {
-        return view('auth/login');
+        return view('auth/login', [
+            'title' => 'Login - Personal Finance'
+        ]);
     }
 
     // POST
@@ -59,10 +60,11 @@ class AuthController
         }
     }
 
-    // GET
     public function register()
     {
-        return view('auth/register');
+        return view('auth/register', [
+            'title' => 'Registro - Personal Finance'
+        ]);
     }
 
     // POST

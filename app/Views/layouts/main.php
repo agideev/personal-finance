@@ -1,59 +1,82 @@
 <?php
 /**
- * @param string $title Título da página.
+ * Main application layout.
+ *
+ * @var string|null $title   Page title.
+ * @var string|null $content Page content.
  */
 ?>
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-MZ">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($title ?? 'Sem título') ?></title>
+    <meta charset="UTF-8">
 
-    <!-- Poppins -->
+    <!-- Browser compatibility and responsive viewport -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Page title -->
+    <title><?= htmlspecialchars($title ?? 'Sem título', ENT_QUOTES, 'UTF-8') ?></title>
+
+    <!-- Poppins font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="<?= url('/assets/css/output.css') ?>">
 
-    <link rel="stylesheet" href="<?=url('/assets/css/output.css')?>">
-    <!-- Nao use: tailwind.config -->
-
-    <link rel="icon" type="image/x-icon" href="<?=url('/assets/img/favicon.ico')?>">
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="<?= url('/assets/img/favicon.ico') ?>"
+    >
 
     <!-- Ionicons -->
-    <script type="module" src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js"></script>
+    <script
+        type="module"
+        src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js">
+    </script>
 
+    <script
+        nomodule
+        src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js">
+    </script>
+
+    <!-- Custom styles -->
     <style>
         body {
             font-family: 'Poppins', sans-serif;
         }
     </style>
 
-    <script src="<?=url('/assets/js/ajax-form.js')?>" defer></script>
+    <!-- Application scripts -->
+    <script src="<?= url('/assets/js/ajax-form.js') ?>" defer></script>
 
 </head>
-<body>
+<body class="">
 
-    <!-- HEADER -->
+    <!-- Header -->
     <?php
-        if(Router::current() != '/register' && Router::current() != '/login'){
-            components('header');
-        }
+    if (!in_array(Router::current(), ['/register', '/login'], true)) {
+        components('header');
+    }
     ?>
 
-    <!-- CONTENT -->
-    <main class="container">
-        <!-- O conteúdo específico de cada página entra aqui -->
-        <?= $content ?>
-
+    <!-- Main content -->
+    <main class="container mx-auto px-4">
+        <?= $content ?? '' ?>
     </main>
 
-    <!-- FOOTER -->
+    <!-- Footer -->
     <footer>
     </footer>
 
 </body>
 </html>
+```

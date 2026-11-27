@@ -9,7 +9,7 @@
 
 <!-- Conteúdo da página -->
 <div class="min-h-screen p-4 md:p-8">
-    <div class="max-w-7xl mx-auto">
+    <div class="w-full mx-auto">
 
         <!-- Mensagem do sistema -->
         <?php if ($message = message()): ?>

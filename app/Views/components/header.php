@@ -1,5 +1,5 @@
 <!-- Header moderno e responsivo -->
-<header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm z-50 transition-all duration-300">
+<header class="fixed top-0 left-0 w-full bg-white/95 border-b border-gray-200/80 shadow-sm z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 md:h-20">
             <!-- Logo -->
@@ -73,7 +73,7 @@
     </div>
 
     <!-- Menu Mobile (dropdown) -->
-    <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-lg overflow-hidden transition-all duration-300 max-h-0 opacity-0">
+    <div id="mobile-menu" class="md:hidden bg-white/95 border-b border-gray-200/80 shadow-lg overflow-hidden transition-all duration-300 max-h-0 opacity-0">
         <div class="px-4 py-3 space-y-1">
             <a href="<?= url('dashboard') ?>" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:text-green-600 hover:bg-green-50 transition-all duration-200 <?= $isActive('dashboard') ? 'text-green-700 bg-green-50/70' : '' ?>">
                 <ion-icon name="grid-outline" class="text-xl"></ion-icon>

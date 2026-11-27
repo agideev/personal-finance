@@ -23,82 +23,175 @@
                 <p class="text-xs md:text-sm text-gray-500 mt-0.5">Visão geral e resumo das suas finanças</p>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:w-auto w-full gap-3">
-                <a href="<?=url('incomes/create')?>" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-green-600 border border-transparent rounded-xl hover:bg-green-700 transition-colors shadow-sm">
-                    <ion-icon name="add-circle-outline" class="text-[25px]"></ion-icon>
-                    Receita
-                </a>
-                <a href="<?=url('expenses/create')?>" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-red-500 border border-transparent rounded-xl hover:bg-red-600 transition-colors shadow-sm">
-                    <ion-icon name="remove-circle-outline" class="text-[25px]"></ion-icon>
-                    Despesa
-                </a>
-            </div>
+
+            <!-- Botão Receita -->
+            <a href="<?=url('incomes/create')?>"
+               class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                      text-sm font-semibold text-white rounded-xl
+                      bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                      shadow-lg shadow-emerald-500/30
+                      hover:shadow-xl hover:shadow-emerald-500/40
+                      hover:-translate-y-0.5 active:translate-y-0
+                      transition-all duration-300">
+                <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                <i data-lucide="plus-circle"
+                   class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+                <span class="relative z-10">Receita</span>
+            </a>
+
+            <!-- Botão Despesa -->
+            <a href="<?=url('expenses/create')?>"
+               class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                      text-sm font-semibold text-white rounded-xl
+                      bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                      shadow-lg shadow-red-500/30
+                      hover:shadow-xl hover:shadow-red-500/40
+                      hover:-translate-y-0.5 active:translate-y-0
+                      transition-all duration-300">
+                <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                <i data-lucide="minus-circle"
+                   class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+                <span class="relative z-10">Despesa</span>
+            </a>
+        </div>
         </div>
 
+        <!-- cards -->
         <!-- Cards de resumo -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-            <!-- Saldo -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                    <ion-icon name="wallet-outline" class="text-2xl text-green-600"></ion-icon>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+            <!-- Saldo (NEUTRO) -->
+            <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
+                        bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
+                        shadow-lg shadow-slate-500/30
+                        hover:shadow-xl hover:shadow-slate-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
+
+                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                            ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
                 </div>
-                <div>
-                    <p class="text-sm text-gray-500 font-medium">Saldo Disponivel</p>
-                    <p class="text-2xl font-bold <?= $balance >= 0 ? 'text-green-600' : 'text-red-600' ?>">
-                        MT <?= number_format($balance, 2, ',', '.') ?>
+                <div class="relative z-10 min-w-0 flex-1">
+                    <p class="text-sm text-slate-100/90 font-medium tracking-wide">Saldo Disponível</p>
+                    <p class="text-xl md:text-2xl font-extrabold <?= $balance >= 0 ? 'text-white' : 'text-red-300' ?> drop-shadow-sm whitespace-nowrap"
+                       title="MT <?= number_format($balance, 0, ',', '.') ?>">
+                        MT <?= number_format($balance, 0, ',', '.') ?>
                     </p>
                 </div>
             </div>
 
-            <!-- Receitas -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                    <ion-icon name="arrow-up-circle-outline" class="text-2xl text-green-600"></ion-icon>
+            <!-- Receitas (VERDE) -->
+            <div class="relative overflow-hidden rounded-2xl p-6
+                        bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                        shadow-lg shadow-emerald-500/30
+                        hover:shadow-xl hover:shadow-emerald-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-emerald-50/90 font-medium tracking-wide">Receitas</p>
+                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                           title="MT <?= number_format($sumIncomes, 0, ',', '.') ?>">
+                            MT <?= number_format($sumIncomes, 0, ',', '.') ?>
+                        </p>
+                    </div>
                 </div>
-                <div class="flex-1">
-                    <p class="text-sm text-gray-500 font-medium">Receitas</p>
-                    <p class="text-2xl font-bold text-green-600">
-                        MT <?= number_format($sumIncomes, 2, ',', '.') ?>
-                    </p>
+
+                <!-- Botão "Ver" abaixo, alinhado à direita -->
+                <div class="relative z-10 flex justify-end mt-4">
+                    <a href="<?=url('incomes')?>"
+                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                              flex items-center gap-1
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              ring-1 ring-white/20 transition-all duration-300">
+                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
                 </div>
-                <a href="<?=url('incomes')?>" class="text-sm text-green-600 hover:text-green-800 font-medium flex items-center gap-1">
-                    Ver <ion-icon name="arrow-forward-outline" class="text-base"></ion-icon>
-                </a>
             </div>
 
-            <!-- Despesas -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                    <ion-icon name="arrow-down-circle-outline" class="text-2xl text-red-500"></ion-icon>
+            <!-- Despesas (VERMELHO) -->
+            <div class="relative overflow-hidden rounded-2xl p-6
+                        bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                        shadow-lg shadow-red-500/30
+                        hover:shadow-xl hover:shadow-red-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-red-50/90 font-medium tracking-wide">Despesas</p>
+                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                           title="MT <?= number_format($sumExpenses, 0, ',', '.') ?>">
+                            MT <?= number_format($sumExpenses, 0, ',', '.') ?>
+                        </p>
+                    </div>
                 </div>
-                <div class="flex-1">
-                    <p class="text-sm text-gray-500 font-medium">Despesas</p>
-                    <p class="text-2xl font-bold text-red-500">
-                        MT <?= number_format($sumExpenses, 2, ',', '.') ?>
-                    </p>
+
+                <!-- Botão "Ver" abaixo, alinhado à direita -->
+                <div class="relative z-10 flex justify-end mt-4">
+                    <a href="<?=url('expenses')?>"
+                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                              flex items-center gap-1
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              ring-1 ring-white/20 transition-all duration-300">
+                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
                 </div>
-                <a href="<?=url('expenses')?>" class="text-sm text-red-500 hover:text-red-700 font-medium flex items-center gap-1">
-                    Ver <ion-icon name="arrow-forward-outline" class="text-base"></ion-icon>
-                </a>
             </div>
         </div>
-
         <!-- Gráfico -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 md:p-6">
+        <div class="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-4 md:p-6
+                    hover:shadow-xl hover:shadow-gray-200/80 transition-all duration-300">
+
+            <!-- Detalhe decorativo superior (barra degradê) -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+
             <!-- Cabeçalho com Título e Botões de Navegação -->
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-semibold text-gray-700">Evolução Mensal</h2>
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                flex items-center justify-center shadow-md shadow-emerald-500/30">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800 tracking-tight">Evolução Mensal</h2>
+                        <p class="text-xs text-gray-400 font-medium">Receitas vs Despesas</p>
+                    </div>
+                </div>
 
                 <!-- Controles visíveis apenas no mobile/telas menores -->
                 <div class="flex items-center gap-2 md:hidden">
                     <button id="btnScrollLeft" type="button" aria-label="Anterior"
-                        class="p-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 active:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                        class="p-2 rounded-lg border border-gray-200 text-gray-600
+                               hover:bg-gradient-to-br hover:from-emerald-50 hover:to-green-50 hover:border-emerald-200 hover:text-emerald-600
+                               active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed
+                               transition-all duration-200 shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
                     </button>
 
                     <button id="btnScrollRight" type="button" aria-label="Próximo"
-                        class="p-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 active:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                        class="p-2 rounded-lg border border-gray-200 text-gray-600
+                               hover:bg-gradient-to-br hover:from-emerald-50 hover:to-green-50 hover:border-emerald-200 hover:text-emerald-600
+                               active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed
+                               transition-all duration-200 shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -110,6 +203,18 @@
             <div id="chartScrollContainer" class="w-full overflow-hidden scroll-smooth">
                 <div class="min-w-[650px] md:min-w-full h-72 md:h-80">
                     <canvas id="financeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Rodapé decorativo com legenda -->
+            <div class="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-gray-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 shadow-sm shadow-emerald-500/40"></span>
+                    <span class="text-xs font-medium text-gray-500">Receitas</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-br from-red-400 to-rose-600 shadow-sm shadow-red-500/40"></span>
+                    <span class="text-xs font-medium text-gray-500">Despesas</span>
                 </div>
             </div>
         </div>
@@ -267,5 +372,14 @@
                 }
             }
         });
+    });
+</script>
+
+<!-- Lucide Icons (renderização) -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
     });
 </script>

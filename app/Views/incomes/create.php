@@ -7,113 +7,169 @@
 <!-- Conteúdo da página -->
 <div class="min-h-screen flex items-center justify-center p-4">
     <!-- Container principal -->
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-6 md:p-8 transition-all">
+    <div class="relative overflow-hidden w-full max-w-md bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-6 md:p-8
+                transition-all hover:shadow-xl hover:shadow-gray-200/80">
 
-        <!-- Botão Receitas -->
-        <div class="flex justify-start mb-4">
-            <a href="<?=url('incomes')?>" class="inline-flex items-center gap-1 text-sm font-medium text-green-600 hover:text-green-800 transition-colors">
-                <ion-icon name="arrow-back-outline" class="text-lg"></ion-icon>
-                Receitas
-            </a>
-        </div>
+        <!-- Barra decorativa superior (verde) -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+        <!-- Bolhas decorativas -->
+        <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-emerald-100/40  pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-green-100/40  pointer-events-none"></div>
 
-        <!-- Logo -->
-        <div class="flex justify-center mb-4">
-            <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center shadow-inner">
-                <ion-icon name="arrow-up-circle-outline" class="text-3xl text-green-600"></ion-icon>
+        <div class="relative z-10">
+
+            <!-- Botão Voltar -->
+            <div class="flex justify-start mb-4">
+                <a href="<?=url('incomes')?>"
+                   class="group inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-800
+                          bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full
+                          ring-1 ring-emerald-200/60 transition-all duration-200">
+                    <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                    Receitas
+                </a>
             </div>
-        </div>
 
-        <!-- Título e subtítulo -->
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center">Adicionar Receita</h1>
-        <p class="text-sm text-gray-500 text-center mt-1 mb-6">Registre uma nova entrada financeira</p>
+            <!-- Logo -->
+            <div class="flex justify-center mb-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                            flex items-center justify-center shadow-lg shadow-emerald-500/30
+                            group-hover:scale-105 transition-transform duration-300">
+                    <i data-lucide="arrow-up-circle" class="w-8 h-8 text-white"></i>
+                </div>
+            </div>
 
-        <!-- Formulário -->
-        <form method="POST" action="<?=url('api/incomes')?>" class="ajax-form space-y-5">
+            <!-- Título e subtítulo -->
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center tracking-tight">Adicionar Receita</h1>
+            <p class="text-sm text-gray-500 text-center mt-1 mb-6">Registre uma nova entrada financeira</p>
 
-            <?= csrf() ?>
+            <!-- Formulário -->
+            <form method="POST" action="<?=url('api/incomes')?>" class="ajax-form space-y-5">
 
-            <!-- Área de feedback -->
-            <div class="feedback-area hidden text-sm p-3 rounded-xl border border-green-200 bg-green-50 text-green-700"></div>
+                <?= csrf() ?>
 
-            <!-- Campo: Categoria (com modal) -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
-                <!-- Campo de exibição e gatilho do modal -->
-                <div id="category-trigger" class="relative w-full cursor-pointer">
-                    <div class="flex items-center justify-between w-full pl-4 pr-3 py-2.5 border border-gray-300 rounded-xl shadow-sm bg-white transition focus-within:ring-2 focus-within:ring-green-500 focus-within:border-green-500">
-                        <span id="category-display" class="text-gray-500">Selecionar categoria</span>
-                        <ion-icon name="chevron-down-outline" class="text-gray-400 text-xl"></ion-icon>
+                <!-- Área de feedback -->
+                <div class="feedback-area hidden text-sm p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700"></div>
+
+                <!-- Campo: Categoria (com modal) -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Categoria</label>
+                    <div id="category-trigger" class="relative w-full cursor-pointer group">
+                        <div class="flex items-center justify-between w-full pl-4 pr-3 py-2.5 border border-gray-200 rounded-xl shadow-sm bg-white
+                                    group-hover:border-emerald-300 group-hover:bg-emerald-50/30
+                                    transition-all duration-200
+                                    focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500">
+                            <span id="category-display" class="text-gray-500">Selecionar categoria</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 group-hover:text-emerald-500 transition-colors"></i>
+                        </div>
+                    </div>
+                    <input type="hidden" name="category_id" id="category_id" value="">
+                    <p class="text-xs text-gray-400 mt-1.5">Selecione uma categoria de receita.</p>
+                </div>
+
+                <!-- Campo: Amount -->
+                <div>
+                    <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1.5">Valor (MT)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-emerald-600 font-bold">MT</span>
+                        <input type="text" name="amount" id="amount" placeholder="0,00"
+                               class="w-full pl-12 pr-3 py-2.5 border border-gray-200 rounded-xl shadow-sm
+                                      focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
+                                      hover:border-emerald-300 transition-all duration-200">
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1.5">Insira o valor em Meticais (use vírgula para decimais).</p>
+                </div>
+
+                <!-- Campo: Descrição (opcional) -->
+                <div>
+                    <label for="description" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Descrição <span class="text-gray-400 font-normal">(opcional)</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </span>
+                        <input type="text" name="description" id="description" placeholder="Motivo ou observação"
+                               class="w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl shadow-sm
+                                      focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
+                                      hover:border-emerald-300 transition-all duration-200">
                     </div>
                 </div>
-                <!-- Campo oculto para o ID da categoria -->
-                <input type="hidden" name="category_id" id="category_id" value="">
-                <p class="text-xs text-gray-400 mt-1">Selecione uma categoria de receita.</p>
-            </div>
 
-            <!-- Campo: Amount (personalizado com JavaScript) -->
-            <div>
-                <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Valor (MT)</label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400 font-medium">MT</span>
-                    <input type="text" name="amount" id="amount" placeholder="0,00"
-                           class="w-full pl-12 pr-3 py-2.5 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
-                </div>
-                <p class="text-xs text-gray-400 mt-1">Insira o valor em Meticais (use vírgula para decimais).</p>
-            </div>
+                <!-- Botão Salvar (premium) -->
+                <button type="submit" data-loading-text="Salvando..."
+                        class="relative overflow-hidden group w-full flex items-center justify-center gap-2
+                               bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                               text-white font-semibold py-3 px-4 rounded-xl
+                               shadow-lg shadow-emerald-500/30
+                               hover:shadow-xl hover:shadow-emerald-500/40
+                               hover:-translate-y-0.5 active:translate-y-0
+                               transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <span class="btn-text relative z-10">Salvar</span>
+                    <i data-lucide="check-circle" class="btn-icon w-5 h-5 relative z-10 group-hover:scale-110 transition-transform"></i>
+                </button>
 
-            <!-- Campo: Descrição (opcional) -->
-            <div>
-                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
-                        <ion-icon name="document-text-outline"></ion-icon>
-                    </span>
-                    <input type="text" name="description" id="description" placeholder="Opcional: motivo ou observação"
-                           class="w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition">
-                </div>
-            </div>
+            </form>
 
-            <!-- Botão Salvar -->
-            <button type="submit" data-loading-text="Salvando..." class="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
-                <span class="btn-text">Salvar</span>
-                <ion-icon name="checkmark-circle-outline" class="btn-icon text-xl"></ion-icon>
-            </button>
-
-        </form>
-
-        <!-- Rodapé sutil -->
-        <p class="text-xs text-center text-gray-400 mt-6">Preencha os dados e clique em Salvar</p>
+            <!-- Rodapé sutil -->
+            <p class="text-xs text-center text-gray-400 mt-6 flex items-center justify-center gap-1.5">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                Preencha os dados e clique em Salvar
+            </p>
+        </div>
     </div>
 </div>
 
-<!-- Modal de seleção de categoria -->
+<!-- Modal de seleção de categoria (premium) -->
 <div id="category-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 hidden transition-opacity duration-300">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-4 p-6 max-h-[80vh] overflow-y-auto">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="text-lg font-semibold text-gray-800">Selecionar categoria</h3>
-            <button id="modal-close" class="text-gray-400 hover:text-gray-600 transition-colors">
-                <ion-icon name="close-outline" class="text-2xl"></ion-icon>
+    <div class="relative overflow-hidden bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-4 p-6 max-h-[80vh] overflow-y-auto">
+        <!-- Barra decorativa -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+
+        <div class="flex justify-between items-center mb-4 mt-1">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                            flex items-center justify-center shadow-md shadow-emerald-500/30">
+                    <i data-lucide="tag" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 tracking-tight">Selecionar categoria</h3>
+            </div>
+            <button id="modal-close"
+                    class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg active:scale-90 transition-all duration-200">
+                <i data-lucide="x" class="w-6 h-6"></i>
             </button>
         </div>
+
         <ul class="space-y-2">
             <?php foreach ($categories as $category): ?>
                 <li>
-                    <button type="button" class="category-option w-full text-left px-4 py-3 rounded-xl border border-gray-100 hover:border-green-300 hover:bg-green-50 transition-all flex items-center gap-3"
-                            data-id="<?= $category['id'] ?>" data-name="<?= htmlspecialchars($category['name']) ?>">
-                        <ion-icon name="pricetag-outline" class="text-green-500 text-lg"></ion-icon>
-                        <span class="text-gray-700"><?= htmlspecialchars($category['name']) ?></span>
+                    <button type="button"
+                            class="category-option group w-full text-left px-4 py-3 rounded-xl border border-gray-100
+                                   hover:border-emerald-300 hover:bg-emerald-50
+                                   hover:-translate-y-0.5 active:translate-y-0
+                                   transition-all duration-200 flex items-center gap-3"
+                            data-id="<?= $category['id'] ?>"
+                            data-name="<?= htmlspecialchars($category['name']) ?>">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                    flex items-center justify-center flex-shrink-0 shadow-sm shadow-emerald-500/30
+                                    group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="tag" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium"><?= htmlspecialchars($category['name']) ?></span>
                     </button>
                 </li>
             <?php endforeach; ?>
             <?php if (empty($categories)): ?>
-                <li class="text-center text-gray-400 py-4">Nenhuma categoria disponível.</li>
+                <li class="text-center text-gray-400 py-6 flex flex-col items-center gap-2">
+                    <i data-lucide="folder-open" class="w-8 h-8"></i>
+                    <span class="text-sm">Nenhuma categoria disponível.</span>
+                </li>
             <?php endif; ?>
         </ul>
     </div>
 </div>
 
-<!-- Scripts para modal, formatação de moeda e interação -->
+<!-- Scripts (mantidos intactos) -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -148,7 +204,7 @@
                 categoryInput.value = id;
                 categoryDisplay.textContent = name;
                 categoryDisplay.classList.remove('text-gray-500');
-                categoryDisplay.classList.add('text-gray-800');
+                categoryDisplay.classList.add('text-gray-800', 'font-medium');
                 closeModal();
             });
         });
@@ -157,20 +213,17 @@
         const amountInput = document.getElementById('amount');
 
         amountInput.addEventListener('input', function (e) {
-            let value = this.value.replace(/[^0-9,]/g, ''); // apenas números e vírgula
-            // Se houver mais de uma vírgula, remove as extras
+            let value = this.value.replace(/[^0-9,]/g, '');
             const parts = value.split(',');
             if (parts.length > 2) {
                 value = parts[0] + ',' + parts.slice(1).join('');
             }
-            // Limita a 2 casas decimais
             if (parts.length === 2 && parts[1].length > 2) {
                 value = parts[0] + ',' + parts[1].slice(0, 2);
             }
             this.value = value;
         });
 
-        // Permitir apenas teclas válidas (números, vírgula, backspace, delete, setas)
         amountInput.addEventListener('keydown', function (e) {
             const key = e.key;
             if (key === 'Backspace' || key === 'Delete' || key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Tab') {
@@ -181,11 +234,9 @@
             }
         });
 
-        // Ao perder o foco, formatar com duas casas decimais se houver valor
         amountInput.addEventListener('blur', function () {
             let value = this.value.trim();
             if (value === '') return;
-            // Remove vírgulas extras e ajusta
             let num = value.replace(',', '.');
             if (!isNaN(parseFloat(num)) && isFinite(num)) {
                 let fixed = parseFloat(num).toFixed(2).replace('.', ',');
@@ -195,11 +246,9 @@
             }
         });
 
-        // Inicialmente, se houver valor, formata
         if (amountInput.value.trim() !== '') {
             amountInput.dispatchEvent(new Event('blur'));
         }
 
     });
 </script>
-

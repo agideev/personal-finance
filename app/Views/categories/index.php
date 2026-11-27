@@ -16,56 +16,108 @@
         <?php endif; ?>
 
         <!-- Cabeçalho -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div>
-                <h1 class="text-lg md:text-2xl font-bold text-gray-800">Minhas Categorias</h1>
-                <p class="text-xs md:text-sm text-gray-500 mt-0.5">Gerencie suas categorias de receitas e despesas</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+
+            <!-- Título + subtítulo -->
+            <div class="flex items-center gap-3">
+                <div>
+                    <h1 class="text-lg md:text-2xl font-bold text-gray-800 tracking-tight">Minhas Categorias</h1>
+                    <p class="text-xs md:text-sm text-gray-500 mt-0.5">Gerencie suas categorias de receitas e despesas</p>
+                </div>
             </div>
+
+            <!-- Botões -->
             <div class="grid grid-cols-2 sm:flex sm:w-auto w-full gap-3">
-                <a href="<?=url('dashboard')?>" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors shadow-sm">
-                    <ion-icon name="grid-outline" class="text-[25px]"></ion-icon>
+
+                <!-- Botão Dashboard (neutro) -->
+                <a href="<?=url('dashboard')?>"
+                   class="group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-gray-700 bg-white
+                          border border-gray-200 rounded-xl
+                          shadow-sm hover:shadow-md hover:border-gray-300 hover:bg-gray-50
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <i data-lucide="layout-grid"
+                       class="w-5 h-5 text-gray-500 group-hover:text-gray-700 transition-colors"></i>
                     Dashboard
                 </a>
-                <a href="<?=url('categories/create')?>" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-green-600 border border-transparent rounded-xl hover:bg-green-700 transition-colors shadow-sm">
-                    <ion-icon name="add-outline" class="text-[25px]"></ion-icon>
-                    Adicionar
+
+                <!-- Botão Adicionar (premium escuro) -->
+                <a href="<?=url('categories/create')?>"
+                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-white rounded-xl
+                          bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900
+                          shadow-lg shadow-gray-700/30
+                          hover:shadow-xl hover:shadow-gray-700/40
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <i data-lucide="plus"
+                       class="w-5 h-5 relative z-10 group-hover:rotate-90 transition-transform duration-300"></i>
+                    <span class="relative z-10">Adicionar</span>
                 </a>
             </div>
         </div>
 
-        <!-- Seção de Receitas -->
-        <div class="mb-8">
-            <div class="flex items-center gap-2 mb-3">
-                <ion-icon name="arrow-up-circle-outline" class="text-2xl text-green-500"></ion-icon>
-                <h2 class="text-lg font-semibold text-gray-700">Receitas</h2>
-                <span class="ml-auto text-sm text-gray-400"><?=count($categories_incomes)?> categorias</span>
+        <!-- ==================== SEÇÃO DE RECEITAS ==================== -->
+        <div class="mb-10">
+            <!-- Cabeçalho da seção -->
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                            flex items-center justify-center shadow-md shadow-emerald-500/30">
+                    <i data-lucide="arrow-up-circle" class="w-4 h-4 text-white"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800 tracking-tight">Receitas</h2>
+                <span class="ml-auto text-xs font-semibold text-emerald-700 bg-emerald-50
+                             px-3 py-1 rounded-full ring-1 ring-emerald-200/60">
+                    <?= count($categories_incomes) ?> categorias
+                </span>
             </div>
 
             <?php if (empty($categories_incomes)): ?>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
-                    <ion-icon name="folder-open-outline" class="text-4xl text-gray-300 mx-auto block mb-2"></ion-icon>
-                    <p class="text-gray-500">Nenhuma categoria de receita encontrada.</p>
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-8 text-center">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                        <i data-lucide="folder-open" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <p class="text-gray-500 font-medium">Nenhuma categoria de receita encontrada.</p>
                 </div>
             <?php else: ?>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     <?php foreach ($categories_incomes as $category): ?>
-                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition-shadow duration-200">
-                            <div class="flex items-start justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                                        <ion-icon name="cash-outline" class="text-green-600 text-lg"></ion-icon>
+                        <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-4
+                                    hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5
+                                    transition-all duration-300 group">
+                            <!-- Barra lateral verde
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div>
+                            -->
+
+                            <div class="flex items-start justify-between pl-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                                flex items-center justify-center flex-shrink-0
+                                                shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
+                                        <i data-lucide="banknote" class="w-5 h-5 text-white"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-medium text-gray-800"><?=htmlspecialchars($category['name'])?></h3>
-                                        <span class="inline-block text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Receita</span>
+                                        <h3 class="font-bold text-gray-800 tracking-tight text-sm"><?= htmlspecialchars($category['name']) ?></h3>
+                                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full ring-1 ring-emerald-200/60 mt-0.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            Receita
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="flex gap-1">
-                                    <a href="<?=url('categories/edit/' . $category['id'])?>" class="p-2 text-gray-400 hover:text-blue-500 rounded-lg hover:bg-blue-50 transition-colors" title="Editar">
-                                        <ion-icon name="create-outline" class="text-base"></ion-icon>
+                                    <a href="<?=url('categories/edit/' . $category['id'])?>"
+                                       class="p-1.5 text-gray-400 hover:text-blue-600 rounded-lg hover:bg-blue-50
+                                              active:scale-90 transition-all duration-200" title="Editar">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
                                     </a>
-                                    <a href="<?=url('categories/delete/' . $category['id'])?>" class="p-2 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors" title="Excluir">
-                                        <ion-icon name="trash-outline" class="text-base"></ion-icon>
+                                    <a href="<?=url('categories/delete/' . $category['id'])?>"
+                                       class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50
+                                              active:scale-90 transition-all duration-200" title="Excluir">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     </a>
                                 </div>
                             </div>
@@ -75,39 +127,65 @@
             <?php endif; ?>
         </div>
 
-        <!-- Seção de Despesas -->
+        <!-- ==================== SEÇÃO DE DESPESAS ==================== -->
         <div>
-            <div class="flex items-center gap-2 mb-3">
-                <ion-icon name="arrow-down-circle-outline" class="text-2xl text-red-400"></ion-icon>
-                <h2 class="text-lg font-semibold text-gray-700">Despesas</h2>
-                <span class="ml-auto text-sm text-gray-400"><?=count($categories_expenses)?> categorias</span>
+            <!-- Cabeçalho da seção -->
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                            flex items-center justify-center shadow-md shadow-red-500/30">
+                    <i data-lucide="arrow-down-circle" class="w-4 h-4 text-white"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800 tracking-tight">Despesas</h2>
+                <span class="ml-auto text-xs font-semibold text-red-700 bg-red-50
+                             px-3 py-1 rounded-full ring-1 ring-red-200/60">
+                    <?= count($categories_expenses) ?> categorias
+                </span>
             </div>
 
             <?php if (empty($categories_expenses)): ?>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
-                    <ion-icon name="folder-open-outline" class="text-4xl text-gray-300 mx-auto block mb-2"></ion-icon>
-                    <p class="text-gray-500">Nenhuma categoria de despesa encontrada.</p>
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-8 text-center">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-400 via-rose-500 to-red-600"></div>
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                                flex items-center justify-center shadow-lg shadow-red-500/30">
+                        <i data-lucide="folder-open" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <p class="text-gray-500 font-medium">Nenhuma categoria de despesa encontrada.</p>
                 </div>
             <?php else: ?>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     <?php foreach ($categories_expenses as $category): ?>
-                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition-shadow duration-200">
-                            <div class="flex items-start justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-                                        <ion-icon name="receipt-outline" class="text-red-500 text-lg"></ion-icon>
+                        <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-4
+                                    hover:shadow-xl hover:shadow-red-500/10 hover:-translate-y-0.5
+                                    transition-all duration-300 group">
+                            <!-- Barra lateral vermelha
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 via-rose-500 to-red-700"></div>
+                            -->
+
+                            <div class="flex items-start justify-between pl-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                                                flex items-center justify-center flex-shrink-0
+                                                shadow-md shadow-red-500/30 group-hover:scale-110 transition-transform duration-300">
+                                        <i data-lucide="receipt" class="w-5 h-5 text-white"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-medium text-gray-800"><?=htmlspecialchars($category['name'])?></h3>
-                                        <span class="inline-block text-xs font-medium text-red-500 bg-red-50 px-2 py-0.5 rounded-full">Despesa</span>
+                                        <h3 class="font-bold text-gray-800 tracking-tight text-sm"><?= htmlspecialchars($category['name']) ?></h3>
+                                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full ring-1 ring-red-200/60 mt-0.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                            Despesa
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="flex gap-1">
-                                    <a href="<?=url('categories/edit/' . $category['id'])?>" class="p-2 text-gray-400 hover:text-blue-500 rounded-lg hover:bg-blue-50 transition-colors" title="Editar">
-                                        <ion-icon name="create-outline" class="text-base"></ion-icon>
+                                    <a href="<?=url('categories/edit/' . $category['id'])?>"
+                                       class="p-1.5 text-gray-400 hover:text-blue-600 rounded-lg hover:bg-blue-50
+                                              active:scale-90 transition-all duration-200" title="Editar">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
                                     </a>
-                                    <a href="<?=url('categories/delete/' . $category['id'])?>" class="p-2 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors" title="Excluir">
-                                        <ion-icon name="trash-outline" class="text-base"></ion-icon>
+                                    <a href="<?=url('categories/delete/' . $category['id'])?>"
+                                       class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50
+                                              active:scale-90 transition-all duration-200" title="Excluir">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     </a>
                                 </div>
                             </div>
@@ -118,8 +196,9 @@
         </div>
 
         <!-- Rodapé informativo -->
-        <div class="mt-8 text-center text-xs text-gray-400 border-t border-gray-100 pt-4">
-            Total de <?=count($categories_incomes) + count($categories_expenses)?> categorias cadastradas
+        <div class="mt-10 flex items-center justify-center gap-2 text-xs font-medium text-gray-400 border-t border-gray-100 pt-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            Total de <span class="font-bold text-gray-600"><?= count($categories_incomes) + count($categories_expenses) ?></span> categorias cadastradas
         </div>
     </div>
 </div>

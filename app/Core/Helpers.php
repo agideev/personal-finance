@@ -380,6 +380,7 @@ function setmessage($type, $text) {
  *
  * @return array|null Retorna ['type' => ..., 'text' => ..., 'color' => ...] ou null.
  */
+
 function message(): ?string
 {
     if (!isset($_SESSION['flash_message'])) {
@@ -394,46 +395,81 @@ function message(): ?string
 
     $configs = [
         'success' => [
-            'class' => 'bg-emerald-50/90 border-emerald-200 text-emerald-900',
-            'icon'  => '<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+            'class' => 'bg-gradient-to-br from-emerald-50/95 via-green-50/90 to-teal-50/95 border-emerald-200/80 text-emerald-900 shadow-emerald-500/10',
+            'icon_class' => 'bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 text-white shadow-emerald-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>',
+            'title' => 'Sucesso'
         ],
         'sucesso' => [
-            'class' => 'bg-emerald-50/90 border-emerald-200 text-emerald-900',
-            'icon'  => '<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+            'class' => 'bg-gradient-to-br from-emerald-50/95 via-green-50/90 to-teal-50/95 border-emerald-200/80 text-emerald-900 shadow-emerald-500/10',
+            'icon_class' => 'bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 text-white shadow-emerald-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>',
+            'title' => 'Sucesso'
         ],
         'error' => [
-            'class' => 'bg-rose-50/90 border-rose-200 text-rose-900',
-            'icon'  => '<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>'
+            'class' => 'bg-gradient-to-br from-rose-50/95 via-red-50/90 to-rose-50/95 border-rose-200/80 text-rose-900 shadow-rose-500/10',
+            'icon_class' => 'bg-gradient-to-br from-red-500 via-rose-600 to-red-700 text-white shadow-rose-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>',
+            'title' => 'Erro'
         ],
         'erro' => [
-            'class' => 'bg-rose-50/90 border-rose-200 text-rose-900',
-            'icon'  => '<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>'
+            'class' => 'bg-gradient-to-br from-rose-50/95 via-red-50/90 to-rose-50/95 border-rose-200/80 text-rose-900 shadow-rose-500/10',
+            'icon_class' => 'bg-gradient-to-br from-red-500 via-rose-600 to-red-700 text-white shadow-rose-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>',
+            'title' => 'Erro'
         ],
         'warning' => [
-            'class' => 'bg-amber-50/90 border-amber-200 text-amber-900',
-            'icon'  => '<svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z" /></svg>'
+            'class' => 'bg-gradient-to-br from-amber-50/95 via-yellow-50/90 to-orange-50/95 border-amber-200/80 text-amber-900 shadow-amber-500/10',
+            'icon_class' => 'bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white shadow-amber-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z" /></svg>',
+            'title' => 'Aviso'
         ],
         'aviso' => [
-            'class' => 'bg-amber-50/90 border-amber-200 text-amber-900',
-            'icon'  => '<svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z" /></svg>'
+            'class' => 'bg-gradient-to-br from-amber-50/95 via-yellow-50/90 to-orange-50/95 border-amber-200/80 text-amber-900 shadow-amber-500/10',
+            'icon_class' => 'bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white shadow-amber-500/30',
+            'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.008v.008H12v-.008z" /></svg>',
+            'title' => 'Aviso'
         ],
     ];
 
     $default = [
-        'class' => 'bg-sky-50/90 border-sky-200 text-sky-900',
-        'icon'  => '<svg class="w-5 h-5 text-sky-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>'
+        'class' => 'bg-gradient-to-br from-sky-50/95 via-blue-50/90 to-indigo-50/95 border-sky-200/80 text-sky-900 shadow-sky-500/10',
+        'icon_class' => 'bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white shadow-sky-500/30',
+        'icon'  => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>',
+        'title' => 'Informação'
     ];
 
     $config = $configs[$type] ?? $default;
 
     return <<<HTML
-    <div class="flex items-start gap-3 w-full mb-4 p-4 rounded-xl border shadow-sm transition-all duration-200 {$config['class']}">
-        <div class="mt-0.5">
+    <div class="relative overflow-hidden flex items-start gap-3 w-full mb-4 p-4 rounded-2xl border backdrop-blur-sm shadow-lg {$config['class']}"
+         role="alert" data-flash-message>
+        <!-- Detalhe decorativo (bolha) -->
+        <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-white/30 blur-2xl pointer-events-none"></div>
+
+        <!-- Ícone em container premium -->
+        <div class="relative z-10 flex-shrink-0 w-10 h-10 rounded-xl {$config['icon_class']} shadow-md
+                    flex items-center justify-center">
             {$config['icon']}
         </div>
-        <div class="flex-1 text-sm font-medium leading-relaxed">
-            {$text}
+
+        <!-- Conteúdo -->
+        <div class="relative z-10 flex-1 min-w-0">
+            <p class="text-xs font-bold uppercase tracking-wider opacity-70 mb-0.5">{$config['title']}</p>
+            <p class="text-sm font-medium leading-relaxed">{$text}</p>
         </div>
+
+        <!-- Botão fechar -->
+        <button type="button"
+                onclick="this.closest('[data-flash-message]').remove()"
+                class="relative z-10 flex-shrink-0 p-1.5 rounded-lg opacity-50 hover:opacity-100
+                       hover:bg-black/5 active:scale-90 transition-all duration-200"
+                aria-label="Fechar mensagem">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
     </div>
     HTML;
 }

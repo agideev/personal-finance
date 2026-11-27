@@ -37,21 +37,15 @@
         href="<?= url('/assets/img/favicon.ico') ?>"
     >
 
-    <!-- Ionicons -->
-    <script
-        type="module"
-        src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.esm.js">
-    </script>
-
-    <script
-        nomodule
-        src="https://unpkg.com/ionicons@latest/dist/ionicons/ionicons.js">
-    </script>
-
     <!-- Custom styles -->
     <style>
         body {
             font-family: 'Poppins', sans-serif;
+        }
+
+        /* Ajuste opcional para o tamanho padrão dos ícones Lucide */
+        [data-lucide] {
+            stroke-width: 2;
         }
     </style>
 
@@ -77,6 +71,15 @@
     <footer>
     </footer>
 
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
 </body>
 </html>
-```

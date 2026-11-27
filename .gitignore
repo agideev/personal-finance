@@ -2,3 +2,4 @@
 .env
 /prompts
 /node_modules
+.env.host

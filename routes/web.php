@@ -5,7 +5,6 @@ Router::add('GET', '/', function() {
     redirect('profile');
 });
 
-
 /**
  * Rota: Inicializa/configura o banco de dados
  * Método: GET

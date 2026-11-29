@@ -22,38 +22,53 @@
                 <h1 class="text-lg md:text-2xl font-bold text-gray-800">Dashboard Financeiro</h1>
                 <p class="text-xs md:text-sm text-gray-500 mt-0.5">Visão geral e resumo das suas finanças</p>
             </div>
-            <div class="grid grid-cols-2 sm:flex sm:w-auto w-full gap-3">
+<div class="grid grid-cols-3 sm:flex sm:w-auto w-full gap-3">
 
-            <!-- Botão Receita -->
-            <a href="<?=url('incomes/create')?>"
-               class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-                      text-sm font-semibold text-white rounded-xl
-                      bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                      shadow-lg shadow-emerald-500/30
-                      hover:shadow-xl hover:shadow-emerald-500/40
-                      hover:-translate-y-0.5 active:translate-y-0
-                      transition-all duration-300">
-                <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                <i data-lucide="plus-circle"
-                   class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-                <span class="relative z-10">Receita</span>
-            </a>
+    <!-- Botão Relatório (destaque premium) -->
+    <a href="<?=url('reports')?>"
+       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+              text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700
+              shadow-lg shadow-emerald-600/30
+              hover:shadow-xl hover:shadow-emerald-600/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="bar-chart-3"
+           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+        <span class="relative z-10">Relatório</span>
+    </a>
 
-            <!-- Botão Despesa -->
-            <a href="<?=url('expenses/create')?>"
-               class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-                      text-sm font-semibold text-white rounded-xl
-                      bg-gradient-to-br from-red-500 via-rose-600 to-red-700
-                      shadow-lg shadow-red-500/30
-                      hover:shadow-xl hover:shadow-red-500/40
-                      hover:-translate-y-0.5 active:translate-y-0
-                      transition-all duration-300">
-                <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                <i data-lucide="minus-circle"
-                   class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-                <span class="relative z-10">Despesa</span>
-            </a>
-        </div>
+    <!-- Botão Receita -->
+    <a href="<?=url('incomes/create')?>"
+       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+              text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+              shadow-lg shadow-emerald-500/30
+              hover:shadow-xl hover:shadow-emerald-500/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="plus-circle"
+           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+        <span class="relative z-10">Receita</span>
+    </a>
+
+    <!-- Botão Despesa -->
+    <a href="<?=url('expenses/create')?>"
+       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+              text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+              shadow-lg shadow-red-500/30
+              hover:shadow-xl hover:shadow-red-500/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="minus-circle"
+           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+        <span class="relative z-10">Despesa</span>
+    </a>
+</div>
         </div>
 
         <!-- cards -->

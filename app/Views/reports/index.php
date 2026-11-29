@@ -1,0 +1,373 @@
+<?php
+/**
+ * @var array $period       ['month' => int, 'year' => int]
+ * @var array $summary      ['total_income','total_expense','balance','count_income','count_expense','count_total']
+ * @var array $by_category  ['income' => [['name','total'],...], 'expense' => [['name','total'],...]]
+ * @var array $recent       [['kind','id','amount','description','category_name','created_at'], ...]
+ */
+
+$monthNames = [
+    1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março',    4 => 'Abril',
+    5 => 'Maio',    6 => 'Junho',     7 => 'Julho',    8 => 'Agosto',
+    9 => 'Setembro',10 => 'Outubro',  11 => 'Novembro',12 => 'Dezembro',
+];
+$periodLabel = ($monthNames[$period['month']] ?? '') . ' / ' . $period['year'];
+
+$balance      = (float) $summary['balance'];
+$balancePos   = $balance >= 0;
+$hasAnyData   = ((int) $summary['count_total']) > 0;
+?>
+
+<!-- Conteúdo da página -->
+<div class="min-h-screen p-4 md:p-8">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Mensagem do sistema -->
+        <?php if ($message = message()): ?>
+            <?= $message ?>
+        <?php endif; ?>
+
+        <!-- Cabeçalho -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+                <div>
+                    <h1 class="text-lg md:text-2xl font-bold text-gray-800 tracking-tight">Relatório</h1>
+                    <p class="text-xs md:text-sm text-gray-500 mt-0.5">
+                        Resumo financeiro de <span class="font-semibold text-emerald-600"><?= htmlspecialchars($periodLabel) ?></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex sm:w-auto w-full gap-3">
+                <a href="<?=url('dashboard')?>"
+                   class="group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-gray-700 bg-white
+                          border border-gray-200 rounded-xl
+                          shadow-sm hover:shadow-md hover:border-gray-300 hover:bg-gray-50
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-gray-500 group-hover:text-gray-700 transition-colors"></i>
+                    Dashboard
+                </a>
+
+                <a href="<?=url('incomes')?>"
+                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-white rounded-xl
+                          bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                          shadow-lg shadow-emerald-500/30
+                          hover:shadow-xl hover:shadow-emerald-500/40
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 relative z-10"></i>
+                    <span class="relative z-10">Transações</span>
+                </a>
+            </div>
+        </div>
+
+        <?php if (!$hasAnyData): ?>
+            <!-- Estado vazio premium -->
+            <div class="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-12 text-center">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-emerald-100/40 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-green-100/40 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                        <i data-lucide="pie-chart" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <p class="text-gray-600 text-lg font-medium">Ainda não há dados para este mês.</p>
+                    <p class="text-sm text-gray-400 mt-1">Adicione receitas e despesas para visualizar o relatório.</p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                        <a href="<?=url('incomes/create')?>"
+                           class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white rounded-xl
+                                  bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                  shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40
+                                  hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                            Nova Receita
+                        </a>
+                        <a href="<?=url('expenses/create')?>"
+                           class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-gray-700 bg-white
+                                  border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:bg-gray-50
+                                  hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                            Nova Despesa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <?php else: ?>
+
+            <!-- Cards de resumo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+
+                <!-- Receitas -->
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
+                            hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div>
+                    <div class="flex items-start justify-between pl-2">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Receitas</p>
+                            <p class="text-xl md:text-2xl font-extrabold text-gray-800 mt-1">
+                                MT <?= number_format((float) $summary['total_income'], 2, ',', '.') ?>
+                            </p>
+                            <p class="text-xs text-gray-400 mt-1"><?= (int) $summary['count_income'] ?> transação(ões)</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                    flex items-center justify-center flex-shrink-0
+                                    shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Despesas -->
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
+                            hover:shadow-xl hover:shadow-red-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 via-rose-500 to-red-600"></div>
+                    <div class="flex items-start justify-between pl-2">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Despesas</p>
+                            <p class="text-xl md:text-2xl font-extrabold text-gray-800 mt-1">
+                                MT <?= number_format((float) $summary['total_expense'], 2, ',', '.') ?>
+                            </p>
+                            <p class="text-xs text-gray-400 mt-1"><?= (int) $summary['count_expense'] ?> transação(ões)</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-400 via-rose-500 to-red-600
+                                    flex items-center justify-center flex-shrink-0
+                                    shadow-md shadow-red-500/30 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="trending-down" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saldo (destaque premium) -->
+                <div class="relative overflow-hidden rounded-2xl p-5 text-white
+                            bg-gradient-to-br <?= $balancePos ? 'from-green-400 via-emerald-500 to-teal-600' : 'from-red-400 via-rose-500 to-red-600' ?>
+                            shadow-lg <?= $balancePos ? 'shadow-emerald-500/30' : 'shadow-red-500/30' ?>
+                            hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-white/80 uppercase tracking-wide">Saldo</p>
+                            <p class="text-xl md:text-2xl font-extrabold mt-1">
+                                MT <?= number_format($balance, 2, ',', '.') ?>
+                            </p>
+                            <p class="text-xs text-white/80 mt-1">
+                                <?= $balancePos ? 'Saldo positivo' : 'Saldo negativo' ?>
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                                    group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nº de transações -->
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
+                            hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 via-green-500 to-teal-500"></div>
+                    <div class="flex items-start justify-between pl-2">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Transações</p>
+                            <p class="text-xl md:text-2xl font-extrabold text-gray-800 mt-1">
+                                <?= (int) $summary['count_total'] ?>
+                            </p>
+                            <p class="text-xs text-gray-400 mt-1">no mês</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 via-green-500 to-teal-500
+                                    flex items-center justify-center flex-shrink-0
+                                    shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos por categoria -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+
+                <!-- Despesas por categoria (doughnut) -->
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-400 via-rose-500 to-red-600
+                                    flex items-center justify-center shadow-md shadow-red-500/30">
+                            <i data-lucide="pie-chart" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800 tracking-tight">Despesas por categoria</h2>
+                            <p class="text-xs text-gray-500">Distribuição no mês</p>
+                        </div>
+                    </div>
+
+                    <?php if (empty($by_category['expense'])): ?>
+                        <div class="py-10 text-center">
+                            <i data-lucide="inbox" class="w-10 h-10 mx-auto text-gray-300"></i>
+                            <p class="text-sm text-gray-400 mt-2">Sem despesas neste mês.</p>
+                        </div>
+                    <?php else: ?>
+                        <div class="relative h-64">
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Receitas por categoria (barras horizontais) -->
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                    flex items-center justify-center shadow-md shadow-emerald-500/30">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800 tracking-tight">Receitas por categoria</h2>
+                            <p class="text-xs text-gray-500">Distribuição no mês</p>
+                        </div>
+                    </div>
+
+                    <?php if (empty($by_category['income'])): ?>
+                        <div class="py-10 text-center">
+                            <i data-lucide="inbox" class="w-10 h-10 mx-auto text-gray-300"></i>
+                            <p class="text-sm text-gray-400 mt-2">Sem receitas neste mês.</p>
+                        </div>
+                    <?php else: ?>
+                        <div class="relative h-64">
+                            <canvas id="incomeCategoryChart"></canvas>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <!-- Últimas 10 transações -->
+            <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-green-500 to-teal-500
+                                    flex items-center justify-center shadow-md shadow-emerald-500/30">
+                            <i data-lucide="history" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-gray-800 tracking-tight">Últimas transações</h2>
+                            <p class="text-xs text-gray-500">As 10 mais recentes (receitas e despesas)</p>
+                        </div>
+                    </div>
+
+                    <?php if (empty($recent)): ?>
+                        <div class="py-10 text-center">
+                            <i data-lucide="inbox" class="w-10 h-10 mx-auto text-gray-300"></i>
+                            <p class="text-sm text-gray-400 mt-2">Sem transações para mostrar.</p>
+                        </div>
+                    <?php else: ?>
+                        <ul class="divide-y divide-gray-100">
+                            <?php foreach ($recent as $item): ?>
+                                <?php $isIncome = ($item['kind'] === 'income'); ?>
+                                <li class="flex items-center gap-3 py-3">
+                                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0
+                                                <?= $isIncome
+                                                    ? 'bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 shadow-md shadow-emerald-500/30'
+                                                    : 'bg-gradient-to-br from-red-400 via-rose-500 to-red-600 shadow-md shadow-red-500/30' ?>">
+                                        <i data-lucide="<?= $isIncome ? 'arrow-up-circle' : 'arrow-down-circle' ?>" class="w-5 h-5 text-white"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm font-semibold text-gray-800 truncate">
+                                            <?= htmlspecialchars($item['category_name'] ?: 'Sem categoria') ?>
+                                        </p>
+                                        <p class="text-xs text-gray-400 truncate">
+                                            <?= htmlspecialchars($item['description'] ?: ($isIncome ? 'Receita' : 'Despesa')) ?>
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-extrabold <?= $isIncome ? 'text-emerald-600' : 'text-red-600' ?>">
+                                            <?= $isIncome ? '+' : '−' ?> MT <?= number_format((float) $item['amount'], 2, ',', '.') ?>
+                                        </p>
+                                        <p class="text-xs text-gray-400">
+                                            <?= date('d/m/Y', strtotime($item['created_at'])) ?>
+                                        </p>
+                                    </div>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+        <?php endif; ?>
+    </div>
+</div>
+
+<?php if ($hasAnyData && (!empty($by_category['expense']) || !empty($by_category['income']))): ?>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const fmt = (v) => 'MT ' + Number(v).toLocaleString('pt-MZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    <?php if (!empty($by_category['expense'])): ?>
+    (function () {
+        const el = document.getElementById('expenseCategoryChart');
+        if (!el || typeof Chart === 'undefined') return;
+
+        new Chart(el, {
+            type: 'doughnut',
+            data: {
+                labels: <?= json_encode(array_column($by_category['expense'], 'name'), JSON_UNESCAPED_UNICODE) ?>,
+                datasets: [{
+                    data: <?= json_encode(array_column($by_category['expense'], 'total'), JSON_UNESCAPED_UNICODE) ?>,
+                    backgroundColor: ['#ef4444', '#f97316', '#f59e0b', '#dc2626', '#e11d48', '#be123c', '#fb7185', '#fda4af'],
+                    borderWidth: 0,
+                    hoverOffset: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', padding: 14, font: { size: 11 } } },
+                    tooltip: { callbacks: { label: (ctx) => ' ' + fmt(ctx.parsed) } }
+                }
+            }
+        });
+    })();
+    <?php endif; ?>
+
+    <?php if (!empty($by_category['income'])): ?>
+    (function () {
+        const el = document.getElementById('incomeCategoryChart');
+        if (!el || typeof Chart === 'undefined') return;
+
+        new Chart(el, {
+            type: 'bar',
+            data: {
+                labels: <?= json_encode(array_column($by_category['income'], 'name'), JSON_UNESCAPED_UNICODE) ?>,
+                datasets: [{
+                    label: 'Receitas',
+                    data: <?= json_encode(array_column($by_category['income'], 'total'), JSON_UNESCAPED_UNICODE) ?>,
+                    backgroundColor: ['#10b981', '#22c55e', '#16a34a', '#059669', '#047857', '#34d399', '#6ee7b7', '#a7f3d0'],
+                    borderRadius: 8,
+                    maxBarThickness: 28,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: (ctx) => ' ' + fmt(ctx.parsed.x) } }
+                },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 } } },
+                    y: { grid: { display: false }, ticks: { color: '#6b7280', font: { size: 11 } } }
+                }
+            }
+        });
+    })();
+    <?php endif; ?>
+});
+</script>
+<?php endif; ?>

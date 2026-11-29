@@ -2,7 +2,7 @@
 
 // Rota padrao.
 Router::add('GET', '/', function() {
-    redirect('profile');
+    redirect('dashboard');
 });
 
 /**

@@ -104,7 +104,6 @@
                                 <div>
                                     <h3 class="font-bold text-gray-800 tracking-tight"><?= htmlspecialchars($expense['category_name'] ?? 'Sem categoria') ?></h3>
                                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full ring-1 ring-red-200/60">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                                         Despesa
                                     </span>
                                 </div>
@@ -124,11 +123,11 @@
                         </div>
 
                         <div class="mt-4 space-y-2.5 pl-2">
-                            <!-- Valor destacado -->
+                           <!-- Valor destacado -->
                             <div class="flex items-center gap-2 text-sm">
                                 <i data-lucide="tag" class="w-4 h-4 text-red-500"></i>
                                 <span class="font-extrabold text-lg text-gray-800">
-                                    MT <?= number_format((float) str_replace(',', '.', $expense['amount'] ?? 0), 2, ',', '.') ?>
+                                    <?= format_currency($expense['amount'] ?? 0, $currency ?? 'mzn') ?>
                                 </span>
                             </div>
 

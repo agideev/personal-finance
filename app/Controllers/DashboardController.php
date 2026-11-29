@@ -23,13 +23,18 @@ class DashboardController
         // 3. Saldo Atual (Métrica complementar recomendada)
         $balance = $sumIncomes - $sumExpenses;
 
+
+        $userModel = new User();
+        $user = $userModel->find($user_id);
+
         // Disponibiliza os dados para a View
         return view('dashboard/index', [
             'title'       => 'Dashboard - Personal Finance',
             'sumIncomes'  => $sumIncomes,
             'sumExpenses' => $sumExpenses,
             'balance'     => $balance,
-            'chartData'   => $chartData
+            'chartData'   => $chartData,
+            'currency'    => $user['currency']
         ]);
     }
 }

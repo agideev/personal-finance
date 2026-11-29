@@ -13,9 +13,12 @@ $monthNames = [
 ];
 $periodLabel = ($monthNames[$period['month']] ?? '') . ' / ' . $period['year'];
 
-$balance      = (float) $summary['balance'];
+$balance      = (int) $summary['balance'];
 $balancePos   = $balance >= 0;
 $hasAnyData   = ((int) $summary['count_total']) > 0;
+
+// Código da moeda atual do usuário (para formatar tudo com format_currency)
+$currencyCode = strtolower($currency ?? 'mzn');
 ?>
 
 <!-- Conteúdo da página -->
@@ -108,12 +111,12 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
                 <!-- Receitas -->
                 <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
                             hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div>
+                    <!-- <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div> -->
                     <div class="flex items-start justify-between pl-2">
                         <div>
                             <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Receitas</p>
                             <p class="text-xl md:text-2xl font-extrabold text-gray-800 mt-1">
-                                MT <?= number_format((float) $summary['total_income'], 2, ',', '.') ?>
+                                <?= format_currency((int) $summary['total_income'], $currencyCode) ?>
                             </p>
                             <p class="text-xs text-gray-400 mt-1"><?= (int) $summary['count_income'] ?> transação(ões)</p>
                         </div>
@@ -128,12 +131,12 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
                 <!-- Despesas -->
                 <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
                             hover:shadow-xl hover:shadow-red-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 via-rose-500 to-red-600"></div>
+                    <!-- <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 via-rose-500 to-red-600"></div> -->
                     <div class="flex items-start justify-between pl-2">
                         <div>
                             <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Despesas</p>
                             <p class="text-xl md:text-2xl font-extrabold text-gray-800 mt-1">
-                                MT <?= number_format((float) $summary['total_expense'], 2, ',', '.') ?>
+                                <?= format_currency((int) $summary['total_expense'], $currencyCode) ?>
                             </p>
                             <p class="text-xs text-gray-400 mt-1"><?= (int) $summary['count_expense'] ?> transação(ões)</p>
                         </div>
@@ -155,7 +158,7 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
                         <div>
                             <p class="text-xs font-semibold text-white/80 uppercase tracking-wide">Saldo</p>
                             <p class="text-xl md:text-2xl font-extrabold mt-1">
-                                MT <?= number_format($balance, 2, ',', '.') ?>
+                                <?= format_currency($balance, $currencyCode) ?>
                             </p>
                             <p class="text-xs text-white/80 mt-1">
                                 <?= $balancePos ? 'Saldo positivo' : 'Saldo negativo' ?>
@@ -171,7 +174,7 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
                 <!-- Nº de transações -->
                 <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
                             hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300 group">
-                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 via-green-500 to-teal-500"></div>
+                    <!-- <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 via-green-500 to-teal-500"></div> -->
                     <div class="flex items-start justify-between pl-2">
                         <div>
                             <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Transações</p>
@@ -284,7 +287,7 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
                                     </div>
                                     <div class="text-right">
                                         <p class="text-sm font-extrabold <?= $isIncome ? 'text-emerald-600' : 'text-red-600' ?>">
-                                            <?= $isIncome ? '+' : '−' ?> MT <?= number_format((float) $item['amount'], 2, ',', '.') ?>
+                                            <?= $isIncome ? '+' : '−' ?> <?= format_currency((int) $item['amount'], $currencyCode) ?>
                                         </p>
                                         <p class="text-xs text-gray-400">
                                             <?= date('d/m/Y', strtotime($item['created_at'])) ?>
@@ -304,7 +307,27 @@ $hasAnyData   = ((int) $summary['count_total']) > 0;
 <?php if ($hasAnyData && (!empty($by_category['expense']) || !empty($by_category['income']))): ?>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const fmt = (v) => 'MT ' + Number(v).toLocaleString('pt-MZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // Formatação no front usando a mesma regra do backend (inteiros + símbolo)
+    const CURRENCY_CODE = <?= json_encode($currencyCode) ?>;
+    const CURRENCY_SYMBOL = <?= json_encode(currency_info($currencyCode)['symbol'] ?? 'MT') ?>;
+    const THOUSAND_SEP = <?= json_encode(
+        ['mzn' => ' ', 'aoa' => ' ', 'cve' => '.', 'eur' => '.', 'brl' => '.', 'usd' => ',', 'gbp' => ',', 'zar' => ' '][$currencyCode] ?? '.'
+    ) ?>;
+    const POSITION = <?= json_encode(
+        ['mzn' => 'after', 'aoa' => 'after', 'cve' => 'before', 'eur' => 'after', 'brl' => 'before', 'usd' => 'before', 'gbp' => 'before', 'zar' => 'before'][$currencyCode] ?? 'before'
+    ) ?>;
+    const SPACE = <?= json_encode(
+        ['mzn' => true, 'aoa' => true, 'cve' => false, 'eur' => true, 'brl' => true, 'usd' => false, 'gbp' => false, 'zar' => false][$currencyCode] ?? true
+    ) ?>;
+
+    const fmt = (v) => {
+        const n = Math.round(Number(v) || 0);
+        const s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, THOUSAND_SEP);
+        const body = (POSITION === 'before')
+            ? CURRENCY_SYMBOL + (SPACE ? ' ' : '') + s
+            : s + (SPACE ? ' ' : '') + CURRENCY_SYMBOL;
+        return (n < 0 ? '−' : '') + body;
+    };
 
     <?php if (!empty($by_category['expense'])): ?>
     (function () {
@@ -316,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: <?= json_encode(array_column($by_category['expense'], 'name'), JSON_UNESCAPED_UNICODE) ?>,
                 datasets: [{
-                    data: <?= json_encode(array_column($by_category['expense'], 'total'), JSON_UNESCAPED_UNICODE) ?>,
+                    data: <?= json_encode(array_map('intval', array_column($by_category['expense'], 'total')), JSON_UNESCAPED_UNICODE) ?>,
                     backgroundColor: ['#ef4444', '#f97316', '#f59e0b', '#dc2626', '#e11d48', '#be123c', '#fb7185', '#fda4af'],
                     borderWidth: 0,
                     hoverOffset: 6,
@@ -346,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 labels: <?= json_encode(array_column($by_category['income'], 'name'), JSON_UNESCAPED_UNICODE) ?>,
                 datasets: [{
                     label: 'Receitas',
-                    data: <?= json_encode(array_column($by_category['income'], 'total'), JSON_UNESCAPED_UNICODE) ?>,
+                    data: <?= json_encode(array_map('intval', array_column($by_category['income'], 'total')), JSON_UNESCAPED_UNICODE) ?>,
                     backgroundColor: ['#10b981', '#22c55e', '#16a34a', '#059669', '#047857', '#34d399', '#6ee7b7', '#a7f3d0'],
                     borderRadius: 8,
                     maxBarThickness: 28,
@@ -361,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tooltip: { callbacks: { label: (ctx) => ' ' + fmt(ctx.parsed.x) } }
                 },
                 scales: {
-                    x: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 } } },
+                    x: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#9ca3af', font: { size: 10 }, callback: (v) => fmt(v) } },
                     y: { grid: { display: false }, ticks: { color: '#6b7280', font: { size: 11 } } }
                 }
             }

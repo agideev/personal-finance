@@ -1,22 +1,28 @@
 <?php
 /**
- * @var string $id ID da receita a ser editada.
- * @var int $category_id ID da categoria selecionada.
- * @var string $amount Valor da receita (formato brasileiro: 1.234,56).
- * @var string $description Descrição da receita (opcional).
- * @var array $categories Lista de categorias do tipo income (id, name).
+ * @var string $id
+ * @var int $category_id
+ * @var string $amount
+ * @var string $description
+ * @var array $categories
+ * @var string $currency
  */
+
+$currencyInfo   = currency_info($currency ?? 'mzn');
+$currencySymbol = $currencyInfo['symbol'] ?? 'MT';
+$currencyCode   = strtoupper($currency ?? 'mzn');
+
+// Moedas que usam "." como decimal no input
+$useDotDecimal  = in_array(strtolower($currency ?? 'mzn'), ['usd', 'gbp'], true);
+$inputPlaceholder = $useDotDecimal ? '0.00' : '0,00';
 ?>
 
 <!-- Conteúdo da página -->
 <div class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-    <!-- Container principal -->
     <div class="relative overflow-hidden w-full max-w-md bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-6 md:p-8
                 transition-all hover:shadow-xl hover:shadow-gray-200/80">
 
-        <!-- Barra decorativa superior (verde) -->
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
-        <!-- Bolhas decorativas -->
         <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-emerald-100/40 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-green-100/40 blur-3xl pointer-events-none"></div>
 
@@ -36,8 +42,7 @@
             <!-- Logo -->
             <div class="flex justify-center mb-4">
                 <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                            flex items-center justify-center shadow-lg shadow-emerald-500/30
-                            group-hover:scale-105 transition-transform duration-300">
+                            flex items-center justify-center shadow-lg shadow-emerald-500/30">
                     <i data-lucide="banknote" class="w-8 h-8 text-white"></i>
                 </div>
             </div>
@@ -51,10 +56,8 @@
 
                 <?= csrf() ?>
 
-                <!-- Campo oculto com ID -->
                 <input type="hidden" name="id" value="<?= $id ?>">
 
-                <!-- Área de feedback -->
                 <div class="feedback-area hidden text-sm p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700"></div>
 
                 <!-- Campo: Categoria (com modal) -->
@@ -84,21 +87,30 @@
                     <p class="text-xs text-gray-400 mt-1.5">Selecione uma categoria de receita.</p>
                 </div>
 
-                <!-- Campo: Amount -->
+                <!-- Campo: Amount (moeda dinâmica) -->
                 <div>
-                    <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1.5">Valor (MT)</label>
+                    <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Valor (<?= htmlspecialchars($currencyCode) ?>)
+                    </label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-emerald-600 font-bold">MT</span>
-                        <input type="text" name="amount" id="amount" placeholder="0,00"
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-emerald-600 font-bold">
+                            <?= htmlspecialchars($currencySymbol) ?>
+                        </span>
+                        <input type="text" name="amount" id="amount" placeholder="<?= $inputPlaceholder ?>"
                                value="<?= htmlspecialchars($amount) ?>"
+                               data-decimal-sep="<?= $useDotDecimal ? '.' : ',' ?>"
+                               data-thousand-sep="<?= in_array(strtolower($currency ?? 'mzn'), ['mzn','aoa','zar']) ? ' ' : '.' ?>"
                                class="w-full pl-12 pr-3 py-2.5 border border-gray-200 rounded-xl shadow-sm
                                       focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
                                       hover:border-emerald-300 transition-all duration-200">
                     </div>
-                    <p class="text-xs text-gray-400 mt-1.5">Insira o valor em Meticais (use vírgula para decimais).</p>
+                    <p class="text-xs text-gray-400 mt-1.5">
+                        Insira o valor em <?= htmlspecialchars($currencyCode) ?>
+                        (use <?= $useDotDecimal ? 'ponto' : 'vírgula' ?> para decimais).
+                    </p>
                 </div>
 
-                <!-- Campo: Descrição (opcional) -->
+                <!-- Campo: Descrição -->
                 <div>
                     <label for="description" class="block text-sm font-semibold text-gray-700 mb-1.5">
                         Descrição <span class="text-gray-400 font-normal">(opcional)</span>
@@ -115,7 +127,7 @@
                     </div>
                 </div>
 
-                <!-- Botão Atualizar (premium) -->
+                <!-- Botão Atualizar -->
                 <button type="submit" data-loading-text="Atualizando..."
                         class="relative overflow-hidden group w-full flex items-center justify-center gap-2
                                bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
@@ -131,7 +143,6 @@
 
             </form>
 
-            <!-- Rodapé sutil -->
             <p class="text-xs text-center text-gray-400 mt-6 flex items-center justify-center gap-1.5">
                 <i data-lucide="info" class="w-4 h-4"></i>
                 Preencha os dados e clique em Atualizar
@@ -140,10 +151,9 @@
     </div>
 </div>
 
-<!-- Modal de seleção de categoria (premium) -->
+<!-- Modal de categoria -->
 <div id="category-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden transition-opacity duration-300">
     <div class="relative overflow-hidden bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-4 p-6 max-h-[80vh] overflow-y-auto">
-        <!-- Barra decorativa -->
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
 
         <div class="flex justify-between items-center mb-4 mt-1">
@@ -190,7 +200,7 @@
     </div>
 </div>
 
-<!-- Scripts (mantidos intactos) -->
+<!-- Scripts -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -205,19 +215,19 @@
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
-
         function closeModal() {
             modal.classList.add('hidden');
             document.body.style.overflow = '';
         }
 
-        trigger.addEventListener('click', openModal);
-        closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', function (e) {
-            if (e.target === modal) closeModal();
-        });
+        if (trigger && modal && closeBtn) {
+            trigger.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+        }
 
-        // Seleção de categoria
         document.querySelectorAll('.category-option').forEach(btn => {
             btn.addEventListener('click', function () {
                 const id = this.dataset.id;
@@ -230,50 +240,45 @@
             });
         });
 
-        // ---- Formatação de moeda (Metical) ----
+        // ---- Valor do input: enviado exatamente como digitado ----
+        // Nenhuma conversão no front. O input envia o que o usuário digitou.
+        // A normalização (milhar/decimal) é responsabilidade exclusiva do backend.
         const amountInput = document.getElementById('amount');
+        if (!amountInput) return;
 
-        // Inicializa formatando se houver valor
-        if (amountInput.value.trim() !== '') {
-            let raw = amountInput.value.replace(/\./g, '').replace(',', '.');
-            if (!isNaN(parseFloat(raw)) && isFinite(raw)) {
-                let formatted = parseFloat(raw).toFixed(2).replace('.', ',');
-                amountInput.value = formatted;
-            }
-        }
+        const decimalSep  = amountInput.dataset.decimalSep || ',';
+        const allowedKeys = new RegExp('^[0-9' + (decimalSep === '.' ? '\\.' : ',') + ']$');
 
-        amountInput.addEventListener('input', function (e) {
-            let value = this.value.replace(/[^0-9,]/g, '');
-            const parts = value.split(',');
-            if (parts.length > 2) {
-                value = parts[0] + ',' + parts.slice(1).join('');
-            }
-            if (parts.length === 2 && parts[1].length > 2) {
-                value = parts[0] + ',' + parts[1].slice(0, 2);
-            }
-            this.value = value;
-        });
-
+        // Bloqueia caracteres inválidos (sem reescrever o value)
         amountInput.addEventListener('keydown', function (e) {
             const key = e.key;
-            if (key === 'Backspace' || key === 'Delete' || key === 'ArrowLeft' || key === 'ArrowRight' || key === 'Tab') {
-                return;
-            }
-            if (!/^[0-9,]$/.test(key)) {
-                e.preventDefault();
-            }
+            if (['Backspace','Delete','ArrowLeft','ArrowRight','Tab','Enter','Home','End'].includes(key)) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (!allowedKeys.test(key)) e.preventDefault();
         });
 
-        amountInput.addEventListener('blur', function () {
-            let value = this.value.trim();
-            if (value === '') return;
-            let num = value.replace(/\./g, '').replace(',', '.');
-            if (!isNaN(parseFloat(num)) && isFinite(num)) {
-                let fixed = parseFloat(num).toFixed(2).replace('.', ',');
-                this.value = fixed;
-            } else {
-                this.value = '';
-            }
+        // Colar: remove apenas caracteres não numéricos (mantém dígitos + decimal)
+        amountInput.addEventListener('paste', function (e) {
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+            const clean = pasted.replace(new RegExp('[^0-9' + (decimalSep === '.' ? '\\.' : ',') + ']', 'g'), '');
+            if (clean === '') return;
+
+            const start = this.selectionStart;
+            const end   = this.selectionEnd;
+            const current = this.value;
+            const next = current.slice(0, start) + clean + current.slice(end);
+
+            // Garante no máximo um separador decimal e 2 casas
+            const parts = next.split(decimalSep);
+            let final = next;
+            if (parts.length > 2) final = parts[0] + decimalSep + parts.slice(1).join('');
+            const p2 = final.split(decimalSep);
+            if (p2.length === 2 && p2[1].length > 2) final = p2[0] + decimalSep + p2[1].slice(0, 2);
+
+            this.value = final;
+            const pos = start + clean.length;
+            this.setSelectionRange(pos, pos);
         });
 
     });

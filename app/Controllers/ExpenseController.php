@@ -8,9 +8,14 @@ class ExpenseController
         $expenseModel = new Expense();
         $expenses = $expenseModel->getByUserId($user_id);
 
+        $userModel = new user();
+        $user = $userModel->find($user_id);
+        $currency = $user['currency'] ?? 'mzn';
+
         return view('expenses/index', [
             'title'    => 'Despesas - Personal Finance',
-            'expenses' => $expenses
+            'expenses' => $expenses,
+            'currency' => $currency
         ]);
     }
 
@@ -20,9 +25,14 @@ class ExpenseController
         $categoryModel = new Category();
         $categories  = $categoryModel->findBy(['user_id' => $user_id, 'type' => 'expense']);
 
+        $userModel = new user();
+        $user = $userModel->find($user_id);
+        $currency = $user['currency'] ?? 'mzn';
+
         return view('expenses/create', [
             'title'      => 'Nova Despesa - Personal Finance',
-            'categories' => $categories
+            'categories' => $categories,
+            'currency' => $currency
         ]);
     }
     public function store()
@@ -62,8 +72,14 @@ class ExpenseController
         $expenseModel = new Expense();
         $expense = $expenseModel->find($id);
         $expense['categories'] = $categories;
+
+        $userModel = new user();
+        $user = $userModel->find($user_id);
+        $currency = $user['currency'] ?? 'mzn';
+
         return view('expenses/edit', array_merge($expense, [
-            'title' => 'Editar Despesa - Personal Finance'
+            'title' => 'Editar Despesa - Personal Finance',
+            'currency' => $currency
         ]));
     }
     public function update()

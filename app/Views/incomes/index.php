@@ -104,7 +104,6 @@
                                 <div>
                                     <h3 class="font-bold text-gray-800 tracking-tight"><?= htmlspecialchars($income['category_name'] ?? 'Sem categoria') ?></h3>
                                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full ring-1 ring-emerald-200/60">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                         Receita
                                     </span>
                                 </div>
@@ -128,7 +127,7 @@
                             <div class="flex items-center gap-2 text-sm">
                                 <i data-lucide="tag" class="w-4 h-4 text-emerald-500"></i>
                                 <span class="font-extrabold text-lg text-gray-800">
-                                    MT <?= number_format((float) str_replace(',', '.', $income['amount'] ?? 0), 2, ',', '.') ?>
+                                    <?= format_currency($income['amount'] ?? 0, $currency ?? 'mzn') ?>
                                 </span>
                             </div>
 

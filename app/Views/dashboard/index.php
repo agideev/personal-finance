@@ -16,160 +16,175 @@
             <?= $message ?>
         <?php endif; ?>
 
+        <!-- Linha superior: Configurações (esquerda) -->
+        <div class="flex justify-start mb-4">
+            <a href="<?=url('settings')?>"
+               class="group inline-flex items-center gap-2 px-4 py-2
+                      text-sm font-semibold text-gray-700 bg-white
+                      border border-gray-200 rounded-xl
+                      shadow-sm hover:shadow-md hover:border-gray-300 hover:bg-gray-50
+                      hover:-translate-y-0.5 active:translate-y-0
+                      transition-all duration-300">
+                <i data-lucide="settings" class="w-[18px] h-[18px] text-gray-500 group-hover:text-gray-700 group-hover:rotate-90 transition-all duration-300"></i>
+                <span>Configurações</span>
+            </a>
+        </div>
+
         <!-- Cabeçalho -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
                 <h1 class="text-lg md:text-2xl font-bold text-gray-800">Dashboard Financeiro</h1>
                 <p class="text-xs md:text-sm text-gray-500 mt-0.5">Visão geral e resumo das suas finanças</p>
             </div>
-<div class="grid grid-cols-3 sm:flex sm:w-auto w-full gap-3">
+            <div class="grid grid-cols-3 sm:flex sm:w-auto w-full gap-3">
 
-    <!-- Botão Relatório (destaque premium) -->
-    <a href="<?=url('reports')?>"
-       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-              text-sm font-semibold text-white rounded-xl
-              bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700
-              shadow-lg shadow-emerald-600/30
-              hover:shadow-xl hover:shadow-emerald-600/40
-              hover:-translate-y-0.5 active:translate-y-0
-              transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-        <i data-lucide="bar-chart-3"
-           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
-        <span class="relative z-10">Relatório</span>
-    </a>
+                <!-- Botão Relatório -->
+                <a href="<?=url('reports')?>"
+                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-white rounded-xl
+                          bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700
+                          shadow-lg shadow-emerald-600/30
+                          hover:shadow-xl hover:shadow-emerald-600/40
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <i data-lucide="bar-chart-3"
+                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="relative z-10">Relatório</span>
+                </a>
 
-    <!-- Botão Receita -->
-    <a href="<?=url('incomes/create')?>"
-       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-              text-sm font-semibold text-white rounded-xl
-              bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-              shadow-lg shadow-emerald-500/30
-              hover:shadow-xl hover:shadow-emerald-500/40
-              hover:-translate-y-0.5 active:translate-y-0
-              transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-        <i data-lucide="plus-circle"
-           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-        <span class="relative z-10">Receita</span>
-    </a>
+                <!-- Botão Receita -->
+                <a href="<?=url('incomes/create')?>"
+                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-white rounded-xl
+                          bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                          shadow-lg shadow-emerald-500/30
+                          hover:shadow-xl hover:shadow-emerald-500/40
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <i data-lucide="plus-circle"
+                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+                    <span class="relative z-10">Receita</span>
+                </a>
 
-    <!-- Botão Despesa -->
-    <a href="<?=url('expenses/create')?>"
-       class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-              text-sm font-semibold text-white rounded-xl
-              bg-gradient-to-br from-red-500 via-rose-600 to-red-700
-              shadow-lg shadow-red-500/30
-              hover:shadow-xl hover:shadow-red-500/40
-              hover:-translate-y-0.5 active:translate-y-0
-              transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-        <i data-lucide="minus-circle"
-           class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-        <span class="relative z-10">Despesa</span>
-    </a>
-</div>
+                <!-- Botão Despesa -->
+                <a href="<?=url('expenses/create')?>"
+                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
+                          text-sm font-semibold text-white rounded-xl
+                          bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                          shadow-lg shadow-red-500/30
+                          hover:shadow-xl hover:shadow-red-500/40
+                          hover:-translate-y-0.5 active:translate-y-0
+                          transition-all duration-300">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+                    <i data-lucide="minus-circle"
+                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+                    <span class="relative z-10">Despesa</span>
+                </a>
+            </div>
         </div>
 
-        <!-- cards -->
         <!-- Cards de resumo -->
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
 
-            <!-- Saldo (NEUTRO) -->
-            <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
-                        bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
-                        shadow-lg shadow-slate-500/30
-                        hover:shadow-xl hover:shadow-slate-500/40
-                        hover:-translate-y-1 transition-all duration-300
-                        group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
+    <!-- Saldo (NEUTRO) -->
+    <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
+                bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
+                shadow-lg shadow-slate-500/30
+                hover:shadow-xl hover:shadow-slate-500/40
+                hover:-translate-y-1 transition-all duration-300
+                group">
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
 
-                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                            ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
-                    <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
-                </div>
-                <div class="relative z-10 min-w-0 flex-1">
-                    <p class="text-sm text-slate-100/90 font-medium tracking-wide">Saldo Disponível</p>
-                    <p class="text-xl md:text-2xl font-extrabold <?= $balance >= 0 ? 'text-white' : 'text-red-300' ?> drop-shadow-sm whitespace-nowrap"
-                       title="MT <?= number_format($balance, 0, ',', '.') ?>">
-                        MT <?= number_format($balance, 0, ',', '.') ?>
-                    </p>
-                </div>
+        <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                    ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="relative z-10 min-w-0 flex-1">
+            <p class="text-sm text-slate-100/90 font-medium tracking-wide">Saldo Disponível</p>
+            <p class="text-xl md:text-2xl font-extrabold <?= $balance >= 0 ? 'text-white' : 'text-red-300' ?> drop-shadow-sm whitespace-nowrap"
+               title="<?= format_currency($balance, $currency) ?>">
+                <?= format_currency($balance, $currency) ?>
+            </p>
+        </div>
+    </div>
+
+    <!-- Receitas (VERDE) -->
+    <div class="relative overflow-hidden rounded-2xl p-6
+                bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                shadow-lg shadow-emerald-500/30
+                hover:shadow-xl hover:shadow-emerald-500/40
+                hover:-translate-y-1 transition-all duration-300
+                group">
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                        ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
             </div>
-
-            <!-- Receitas (VERDE) -->
-            <div class="relative overflow-hidden rounded-2xl p-6
-                        bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                        shadow-lg shadow-emerald-500/30
-                        hover:shadow-xl hover:shadow-emerald-500/40
-                        hover:-translate-y-1 transition-all duration-300
-                        group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
-                        <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm text-emerald-50/90 font-medium tracking-wide">Receitas</p>
-                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
-                           title="MT <?= number_format($sumIncomes, 0, ',', '.') ?>">
-                            MT <?= number_format($sumIncomes, 0, ',', '.') ?>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Botão "Ver" abaixo, alinhado à direita -->
-                <div class="relative z-10 flex justify-end mt-4">
-                    <a href="<?=url('incomes')?>"
-                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
-                              flex items-center gap-1
-                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
-                              ring-1 ring-white/20 transition-all duration-300">
-                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Despesas (VERMELHO) -->
-            <div class="relative overflow-hidden rounded-2xl p-6
-                        bg-gradient-to-br from-red-500 via-rose-600 to-red-700
-                        shadow-lg shadow-red-500/30
-                        hover:shadow-xl hover:shadow-red-500/40
-                        hover:-translate-y-1 transition-all duration-300
-                        group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
-                        <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm text-red-50/90 font-medium tracking-wide">Despesas</p>
-                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
-                           title="MT <?= number_format($sumExpenses, 0, ',', '.') ?>">
-                            MT <?= number_format($sumExpenses, 0, ',', '.') ?>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Botão "Ver" abaixo, alinhado à direita -->
-                <div class="relative z-10 flex justify-end mt-4">
-                    <a href="<?=url('expenses')?>"
-                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
-                              flex items-center gap-1
-                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
-                              ring-1 ring-white/20 transition-all duration-300">
-                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                </div>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm text-emerald-50/90 font-medium tracking-wide">Receitas</p>
+                <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                   title="<?= format_currency($sumIncomes, $currency) ?>">
+                    <?= format_currency($sumIncomes, $currency) ?>
+                </p>
             </div>
         </div>
+
+        <!-- Botão "Ver" abaixo, alinhado à direita -->
+        <div class="relative z-10 flex justify-end mt-4">
+            <a href="<?=url('incomes')?>"
+               class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                      flex items-center gap-1
+                      bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                      ring-1 ring-white/20 transition-all duration-300">
+                Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Despesas (VERMELHO) -->
+    <div class="relative overflow-hidden rounded-2xl p-6
+                bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                shadow-lg shadow-red-500/30
+                hover:shadow-xl hover:shadow-red-500/40
+                hover:-translate-y-1 transition-all duration-300
+                group">
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                        ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm text-red-50/90 font-medium tracking-wide">Despesas</p>
+                <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                   title="<?= format_currency($sumExpenses, $currency) ?>">
+                    <?= format_currency($sumExpenses, $currency) ?>
+                </p>
+            </div>
+        </div>
+
+        <!-- Botão "Ver" abaixo, alinhado à direita -->
+        <div class="relative z-10 flex justify-end mt-4">
+            <a href="<?=url('expenses')?>"
+               class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                      flex items-center gap-1
+                      bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                      ring-1 ring-white/20 transition-all duration-300">
+                Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
         <!-- Gráfico -->
         <div class="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-4 md:p-6
                     hover:shadow-xl hover:shadow-gray-200/80 transition-all duration-300">
@@ -320,74 +335,98 @@
         }
     });
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const ctx = document.getElementById('financeChart').getContext('2d');
 
-        // Dados passados do PHP
-        const labels = <?= json_encode($chartData['labels']) ?>;
-        const incomesData = <?= json_encode($chartData['incomes']) ?>;
-        const expensesData = <?= json_encode($chartData['expenses']) ?>;
+</script>
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Receitas',
-                        data: incomesData,
-                        backgroundColor: 'rgba(34, 197, 94, 0.6)',
-                        borderColor: 'rgba(34, 197, 94, 1)',
-                        borderWidth: 2,
-                        borderRadius: 6,
-                    },
-                    {
-                        label: 'Despesas',
-                        data: expensesData,
-                        backgroundColor: 'rgba(239, 68, 68, 0.6)',
-                        borderColor: 'rgba(239, 68, 68, 1)',
-                        borderWidth: 2,
-                        borderRadius: 6,
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            usePointStyle: true,
-                            padding: 20,
-                            font: {
-                                size: 12,
-                                weight: '500'
-                            }
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function (context) {
-                                return context.dataset.label + ': MT ' + context.parsed.y.toFixed(2).replace('.', ',');
-                            }
-                        }
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('financeChart').getContext('2d');
+
+    // Dados numéricos (para as barras)
+    const labels       = <?= json_encode($chartData['labels']) ?>;
+    const incomesData  = <?= json_encode($chartData['incomes']) ?>;
+    const expensesData = <?= json_encode($chartData['expenses']) ?>;
+
+    // Valores JÁ formatados por format_currency() no PHP
+    const incomesFormatted  = <?= json_encode(array_map(fn($v) => format_currency($v, $currency), $chartData['incomes'])) ?>;
+    const expensesFormatted = <?= json_encode(array_map(fn($v) => format_currency($v, $currency), $chartData['expenses'])) ?>;
+
+    // Config da moeda para os ticks dinâmicos do eixo Y
+    const currencySymbol   = <?= json_encode(currency_info($currency)['symbol'] ?? '') ?>;
+    const currencyPosition = <?= json_encode(in_array($currency, ['mzn', 'eur']) ? 'after' : 'before') ?>;
+    const currencySpace    = <?= json_encode(!in_array($currency, ['usd', 'gbp', 'zar'])) ?>;
+    const thousandSep      = <?= json_encode(in_array($currency, ['mzn', 'aoa', 'zar']) ? ' ' : '.') ?>;
+
+    function formatTick(value) {
+        const num = value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, thousandSep);
+        const space = currencySpace ? ' ' : '';
+        return currencyPosition === 'before'
+            ? currencySymbol + space + num
+            : num + space + currencySymbol;
+    }
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Receitas',
+                    data: incomesData,
+                    backgroundColor: 'rgba(34, 197, 94, 0.6)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                    formatted: incomesFormatted,
+                },
+                {
+                    label: 'Despesas',
+                    data: expensesData,
+                    backgroundColor: 'rgba(239, 68, 68, 0.6)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                    formatted: expensesFormatted,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 20,
+                        font: { size: 12, weight: '500' }
                     }
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            callback: function (value) {
-                                return 'MT ' + value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-                            }
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            // Usa o valor formatado pelo PHP
+                            const formatted = context.dataset.formatted[context.dataIndex];
+                            return context.dataset.label + ': ' + formatted;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return formatTick(value);
                         }
                     }
                 }
             }
-        });
+        }
     });
+});
 </script>
 
 <!-- Lucide Icons (renderização) -->

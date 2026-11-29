@@ -31,6 +31,10 @@ class ReportController
         // Últimas 10 mistas
         $recent = $reportModel->getRecentMixed($userId, 10);
 
+        $userModel = new user();
+        $user = $userModel->find(Auth::id());
+        $currency = $user['currency'] ?? 'mzn';
+
         return view('reports/index', [
             'title' => 'Relatório - Personal Finance',
 
@@ -54,6 +58,7 @@ class ReportController
             ],
 
             'recent' => $recent,
+            'currency' => $currency
         ]);
     }
 }

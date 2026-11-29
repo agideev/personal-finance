@@ -9,9 +9,13 @@ class IncomeController
         $incomeModel = new Income();
         $incomes = $incomeModel->getByUserId($user_id);
 
+        $userModel = new User();
+        $user = $userModel->find($user_id);
+
         return view('incomes/index', [
             'title'   => 'Receitas - Personal Finance',
-            'incomes' => $incomes
+            'incomes' => $incomes,
+            'currency' => $user['currency'] ?? 'mzn',
         ]);
     }
 
@@ -21,9 +25,13 @@ class IncomeController
         $categoryModel = new Category();
         $categories  = $categoryModel->findBy(['user_id' => $user_id, 'type' => 'income']);
 
+        $userModel = new User();
+        $user = $userModel->find($user_id);
+
         return view('incomes/create', [
             'title'      => 'Nova Receita - Personal Finance',
-            'categories' => $categories
+            'categories' => $categories,
+            'currency'   => $user['currency'] ?? 'mzn',
         ]);
     }
     public function store()
@@ -63,26 +71,31 @@ class IncomeController
         $incomeModel = new Income();
         $income = $incomeModel->find($id);
 
+        $userModel = new user();
+        $user = $userModel->find($user_id);
+        $currency = $user['currency'] ?? 'mzn';
+
         return view('incomes/edit', array_merge($income, [
             'title'      => 'Editar Receita - Personal Finance',
-            'categories' => $categories
+            'categories' => $categories,
+            'currency'   => $currency
         ]));
     }
     public function update()
     {
         $data = post(['id', 'category_id', 'amount', 'description']);
-        $data['amount'] = (float)$data['amount'];
+        $data['amount'] = (int)$data['amount'];
+
+
         $id = $data['id'];
         unset($data['id']);
 
         $validator = new Validator($data);
         $validator->validate([
             'amount'      => 'required|numeric|min:0.01',
-            'description' => 'required|min:3|max:255',
             'category_id' => 'required|numeric'
         ], [
             'amount'      => 'Valor',
-            'description' => 'Descrição',
             'category_id' => 'Categoria'
         ]);
 

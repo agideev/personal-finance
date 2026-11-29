@@ -473,4 +473,124 @@ function message(): ?string
     </div>
     HTML;
 }
-?>
+
+if (!function_exists('format_currency')) {
+    /**
+     * Formata um valor monetário INTEIRO seguindo os padrões de escrita de cada moeda.
+     * O sistema não usa casas decimais: todos os valores são inteiros.
+     *
+     * @param int|string $amount Valor inteiro a formatar (ex: 100000).
+     * @param string     $code   Código da moeda (ex: 'mzn', 'aoa', 'cve').
+     * @param bool       $symbol Se true, inclui o símbolo (padrão: true).
+     * @return string
+     */
+    function format_currency($amount, string $code = 'mzn', bool $symbol = true): string
+    {
+        // 1. Normaliza para inteiro (aceita "100.000", "100000", "100 000")
+        if (is_string($amount)) {
+            // Remove separadores de milhar comuns (espaço, ponto, vírgula)
+            $amount = preg_replace('/[^0-9\-]/', '', $amount);
+        }
+        $amount = (int) $amount;
+
+        $code = strtolower($code);
+        $info = currency_info($code);
+
+        // 2. Mapa de configuração por moeda (apenas milhar, sem decimal)
+        // 'position': 'before' (antes) ou 'after' (depois)
+        // 'space': true (com espaço) ou false (colado)
+        // 'thousand_sep': separador de milhar
+        // 'special': tratamento especial (apenas CVE)
+        $config = [
+            'mzn' => ['position' => 'after',  'space' => true,  'thousand_sep' => ' '],
+            'aoa' => ['position' => 'after',  'space' => true,  'thousand_sep' => ' '],
+            'cve' => ['position' => 'before', 'space' => false, 'special' => 'integer_symbol'],
+            'eur' => ['position' => 'after',  'space' => true,  'thousand_sep' => '.'],
+            'brl' => ['position' => 'before', 'space' => true,  'thousand_sep' => '.'],
+            'usd' => ['position' => 'before', 'space' => false, 'thousand_sep' => ','],
+            'gbp' => ['position' => 'before', 'space' => false, 'thousand_sep' => ','],
+            'zar' => ['position' => 'before', 'space' => false, 'thousand_sep' => ' '],
+        ];
+
+        $cfg = $config[$code] ?? ['position' => 'before', 'space' => true, 'thousand_sep' => '.'];
+
+        // 3. CASO ESPECIAL: CVE (formato próprio, sem decimais)
+        if (($cfg['special'] ?? '') === 'integer_symbol') {
+            $formatted = number_format($amount, 0, '', '.');
+            return $symbol ? $formatted : $formatted;
+        }
+
+        // 4. Formatação numérica padrão (0 casas decimais)
+        $formatted = number_format(
+            $amount,
+            0,
+            '',                    // sem separador decimal
+            $cfg['thousand_sep']   // separador de milhar
+        );
+
+        // 5. Montagem final (com ou sem símbolo, na posição correta)
+        if (!$symbol || !$info) {
+            return $formatted;
+        }
+
+        $space = $cfg['space'] ? ' ' : '';
+
+        return $cfg['position'] === 'before'
+            ? $info['symbol'] . $space . $formatted
+            : $formatted . $space . $info['symbol'];
+    }
+}
+
+if (!function_exists('currencies')) {
+    /**
+     * Retorna todas as moedas relevantes.
+     * Cada item: code, label, symbol, country, flag
+     *
+     * @return array<string, array{label:string, symbol:string, country:string, flag:string}>
+     */
+    function currencies(): array
+    {
+        return [
+            'mzn' => ['label' => 'Metical', 'symbol' => 'MT', 'country' => 'Moçambique',    'flag' => '🇲🇿'],
+            'usd' => ['label' => 'Dólar',   'symbol' => '$',  'country' => 'EUA',           'flag' => '🇺🇸'],
+            'eur' => ['label' => 'Euro',    'symbol' => '€',  'country' => 'União Europeia','flag' => '🇪🇺'],
+            'brl' => ['label' => 'Real',    'symbol' => 'R$', 'country' => 'Brasil',        'flag' => '🇧🇷'],
+            'zar' => ['label' => 'Rand',    'symbol' => 'R',  'country' => 'África do Sul', 'flag' => '🇿🇦'],
+            'gbp' => ['label' => 'Libra',   'symbol' => '£',  'country' => 'Reino Unido',   'flag' => '🇬🇧'],
+            'aoa' => ['label' => 'Kwanza',  'symbol' => 'Kz', 'country' => 'Angola',        'flag' => '🇦🇴'],
+            'cve' => ['label' => 'Escudo',  'symbol' => '$',  'country' => 'Cabo Verde',    'flag' => '🇨🇻'],
+        ];
+    }
+}
+
+if (!function_exists('currency_codes')) {
+    /**
+     * Retorna apenas os códigos das moedas (útil para validação `in:`).
+     *
+     * @return string[]  Ex: ['mzn', 'usd', 'eur', ...]
+     */
+    function currency_codes(): array
+    {
+        return array_keys(currencies());
+    }
+
+    /**
+     * Retorna a string formatada para regra `in:` do Validator.
+     *
+     * @return string  Ex: 'mzn,usd,eur,brl,zar,gbp,aoa,cve'
+     */
+    function currency_in_rule(): string
+    {
+        return implode(',', currency_codes());
+    }
+
+    /**
+     * Retorna os dados de uma moeda específica, ou null se não existir.
+     *
+     * @return array{label:string, symbol:string, country:string, flag:string}|null
+     */
+    function currency_info(string $code): ?array
+    {
+        return currencies()[strtolower($code)] ?? null;
+    }
+}

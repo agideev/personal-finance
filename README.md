@@ -250,10 +250,11 @@ Possíveis melhorias futuras:
 
 ## 📌 Versionamento
 
+
 O projeto utiliza versionamento semântico.
 
 ```text
-v0.1.0
+version: 0.1.0
 ```
 
 * **1** → versão principal

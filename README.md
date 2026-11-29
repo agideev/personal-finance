@@ -176,9 +176,11 @@ personal-finance/
 │   ├── Controllers/
 │   ├── Models/
 │   ├── Middleware/
+│   ├── Views/
 │   └── ...
 │
 ├── assets/
+├── database/
 ├── docs/
 ├── node_modules/
 ├── routes/
@@ -219,46 +221,18 @@ Entre eles:
 
 ## 🧪 Status do projeto
 
-**Concluído — v1.0.0**
-
-A versão `1.0.0` representa a primeira versão estável do Personal Finance, contendo as principais funcionalidades necessárias para gerenciamento financeiro pessoal.
-
----
-
-## 🗺️ Próximas versões
-
-Possíveis melhorias futuras:
-
-### v1.1.0
-
-* Melhorias na interface
-* Filtros avançados
-* Melhor visualização dos gráficos
-* Melhorias de performance
-
-### v2.0.0
-
-* Relatórios financeiros
-* Exportação para PDF/Excel
-* Notificações
-* Metas financeiras
-* Integração com outros serviços
-
-> Funcionalidades futuras podem ser alteradas conforme a evolução do projeto.
-
----
+**Em producão — v1.2.0**
 
 ## 📌 Versionamento
-
 
 O projeto utiliza versionamento semântico.
 
 ```text
-version: 1.1.0
+version: 1.2.0
 ```
 
 * **1** → versão principal
-* **0** → novas funcionalidades
+* **2** → novas funcionalidades
 * **0** → correções
 
 ---

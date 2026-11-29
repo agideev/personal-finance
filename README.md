@@ -1,8 +1,8 @@
 # Personal Finance
 
-Sistema de gestão financeira pessoal desenvolvido para permitir o controle de receitas, despesas e categorias de forma simples, organizada e segura.
+A personal finance management system developed to help users track income, expenses, and categories in a simple, organized, and secure way.
 
-**Versão:** `v1.2.0`
+**Version:** `v1.2.0`
 
 ---
 
@@ -12,134 +12,147 @@ Sistema de gestão financeira pessoal desenvolvido para permitir o controle de r
 
 ---
 
-## 📖 Sobre o projeto
+## 📖 About the Project
 
-O **Personal Finance** é uma aplicação web para gerenciamento de finanças pessoais.
+**Personal Finance** is a web application designed to simplify personal financial management.
 
-O sistema permite que o usuário registre suas receitas e despesas, organize seus lançamentos por categorias e acompanhe sua situação financeira através de um dashboard.
+The system allows users to record their income and expenses, organize transactions by categories, and monitor their financial situation through an interactive dashboard.
 
-O projeto foi desenvolvido com foco em:
+The project was developed with a focus on:
 
-* Organização financeira
-* Segurança
-* Simplicidade de uso
-* Arquitetura organizada
-* Boas práticas de desenvolvimento
+- Financial organization
+- Security
+- Ease of use
+- Clean architecture
+- Development best practices
 
 ---
 
-## Funcionalidades
+## ✨ Features
 
-### 🔐 Autenticação
+### 🔐 Authentication
 
-* Cadastro de usuário
-* Login
-* Logout
-* Proteção de rotas
-* Gerenciamento de sessão
-* Alteração de senha
-* Edição de perfil
+- User registration
+- Login and logout
+- Route protection
+- Session management
+- Password changes
+- Profile editing
 
-### Receitas
+### 💰 Income Management
 
-* Criar receita
-* Listar receitas
-* Editar receita
-* Excluir receita
-* Associar receita a uma categoria
-* Registrar data e descrição
+- Create income records
+- List income transactions
+- Edit income records
+- Delete income records
+- Assign income to categories
+- Record dates and descriptions
 
-### Despesas
+### 💸 Expense Management
 
-* Criar despesa
-* Listar despesas
-* Editar despesa
-* Excluir despesa
-* Associar despesa a uma categoria
-* Registrar data e descrição
+- Create expense records
+- List expense transactions
+- Edit expense records
+- Delete expense records
+- Assign expenses to categories
+- Record dates and descriptions
 
-### 📂 Categorias
+### 📂 Categories
 
-* Criar categorias
-* Listar categorias
-* Editar categorias
-* Excluir categorias
-* Separação entre categorias de receitas e despesas
+- Create categories
+- List categories
+- Edit categories
+- Delete categories
+- Separate income and expense categories
 
 ### 📊 Dashboard
 
-* Total de saldo das receitas
-* Total de saldo das despesas
-* Saldo atual
-* Resumo financeiro
-* Informações da evolução Mensal organizadas por período (grafico)
+- Total income
+- Total expenses
+- Current balance
+- Financial overview
+- Monthly financial evolution charts organized by period
 
 ---
 
-## 🛠️ Tecnologias
+## 🛠️ Technologies
 
 ### Backend
 
-* PHP
-* MySQL
+- PHP
+- MySQL
 
 ### Frontend
 
-* HTML5
-* CSS3
-* Tailwind CSS
-* JavaScript
-* Ionicons
+- HTML5
+- CSS3
+- Tailwind CSS
+- JavaScript
+- Ionicons
 
-### Arquitetura
+### Architecture
 
-* MVC
-* Sistema de rotas
-* Controllers
-* Models
-* Middleware
-* Sistema de autenticação
-* Proteção CSRF
-
----
-
-## 📋 Requisitos
-
-Antes de executar o projeto, certifique-se de possuir:
-
-* PHP `8.x` ou superior
-* MySQL `8.x` ou compatível
-* Apache
-* XAMPP/Laragon ou ambiente equivalente
-* Navegador moderno (Chrome)
+- MVC (Model-View-Controller)
+- Routing system
+- Controllers
+- Models
+- Middleware
+- Authentication system
+- CSRF protection
 
 ---
 
-## 🚀 Instalação
+## 📋 Requirements
 
-### 1. Clone o repositório
+Before running the project, make sure you have:
 
-Clone o projeto diretamente dentro da pasta de hospedagem do seu ambiente local (ex: `htdocs` no XAMPP ou `www` no Laragon):
+- PHP `8.x` or higher
+- MySQL `8.x` or compatible
+- Apache
+- XAMPP, Laragon, or an equivalent environment
+- A modern web browser (Chrome recommended)
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the Repository
+
+Clone the project directly into your local server directory (e.g., `htdocs` in XAMPP or `www` in Laragon):
 
 ```bash
 git clone https://github.com/agiabudomz/personal-finance.git
 ```
 
-### 2. Entre no diretório
+### 2. Navigate to the Project Directory
 
 ```bash
 cd personal-finance
 ```
 
-### 3. Configure as variáveis de ambiente
+### 3. Import the Database (Required)
 
-Crie o arquivo de configuração `.env` na raiz do projeto com as credenciais da sua aplicação e do banco de dados:
+**Importing the provided SQL database is mandatory before running the application.**
+
+The database file is available at:
+
+```text
+databases/personalfinance_db_v1.2.0.sql
+```
+
+You can import it using phpMyAdmin or another MySQL database management tool.
+
+This file contains the database structure and initial data required by Personal Finance `v1.2.0`.
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory and configure your application and database credentials:
 
 ```env
 # Application Setup
 APP_NAME="Personal Finance"
 APP_URL=http://localhost/personal-finance/
-APP_DEV=yes # ou "no" para desativar o modo de desenvolvimento
+APP_DEV=yes # Set to "no" to disable development mode
 
 # Database Credentials
 DB_HOST=localhost
@@ -148,26 +161,20 @@ DB_USERNAME=root
 DB_PASSWORD=""
 ```
 
-### 4. Inicie o servidor
+Make sure the `DB_DATABASE` value matches the database name used when importing the SQL file.
 
-Abra o seu painel de controle (XAMPP / Laragon) e inicie os serviços:
+### 5. Start the Server
 
-* **Apache**
-* **MySQL**
+Open your control panel (XAMPP / Laragon) and start the following services:
 
-### 5. Execute a instalação do banco de dados
+- **Apache**
+- **MySQL**
 
-Antes de acessar a aplicação principal, acesse a rota de setup no seu navegador para criar automaticamente o banco de dados e as tabelas necessárias:
-
-```text
-http://localhost/personal-finance/setup
-```
-
-Após a conclusão da execução da rota de setup, você já pode acessar a aplicação normalmente pelo navegador.
+Once everything is configured, access the application through your browser.
 
 ---
 
-## 📁 Estrutura do projeto
+## 📁 Project Structure
 
 ```text
 personal-finance/
@@ -180,15 +187,15 @@ personal-finance/
 │   └── ...
 │
 ├── assets/
-├── database/
+├── databases/
 ├── docs/
 ├── node_modules/
 ├── routes/
 ├── storage/
 ├── vendor/
 │
-├── .env (Crie e configure)
-├── .env.exemple
+├── .env
+├── .env.example
 ├── .htaccess
 ├── composer.json
 ├── composer.lock
@@ -198,33 +205,31 @@ personal-finance/
 └── README.md
 ```
 
-> A estrutura acima deve ser ajustada para refletir exatamente os diretórios existentes no projeto.
+---
+
+## 🔒 Security
+
+The project includes security mechanisms designed to protect user data and application access.
+
+These include:
+
+- User authentication
+- Route protection
+- Authentication middleware
+- CSRF protection
+- Data sanitization and validation
+- Session management
+- Secure password storage
+- Restricted area protection
 
 ---
 
-## 🔒 Segurança
+## 👨‍💻 Author
 
-O projeto possui mecanismos de segurança para proteger os dados dos usuários e o acesso à aplicação.
-
-Entre eles:
-
-* Autenticação de usuários
-* Proteção de rotas
-* Middleware de autenticação
-* Proteção contra CSRF
-* Sanitização e validação de dados
-* Controle de sessão
-* Senhas armazenadas de forma segura
-* Proteção de áreas restritas
+Developed by **Agi Dev**.
 
 ---
 
-## 👨‍💻 Autor
+## 📄 License
 
-Desenvolvido por **agi developer**.
-
----
-
-## 📄 Licença
-
-Este projeto está disponível sob a licença definida neste repositório.
+This project is available under the license defined in this repository.

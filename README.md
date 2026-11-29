@@ -2,7 +2,7 @@
 
 Sistema de gestão financeira pessoal desenvolvido para permitir o controle de receitas, despesas e categorias de forma simples, organizada e segura.
 
-**Versão:** `v1.0.0`
+**Versão:** `v1.2.0`
 
 ---
 
@@ -216,24 +216,6 @@ Entre eles:
 * Controle de sessão
 * Senhas armazenadas de forma segura
 * Proteção de áreas restritas
-
----
-
-## 🧪 Status do projeto
-
-**Em producão — v1.2.0**
-
-## 📌 Versionamento
-
-O projeto utiliza versionamento semântico.
-
-```text
-version: 1.2.0
-```
-
-* **1** → versão principal
-* **2** → novas funcionalidades
-* **0** → correções
 
 ---
 

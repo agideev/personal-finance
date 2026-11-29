@@ -253,7 +253,7 @@ Possíveis melhorias futuras:
 O projeto utiliza versionamento semântico.
 
 ```text
-v1.0.0
+v0.1.0
 ```
 
 * **1** → versão principal

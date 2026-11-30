@@ -14,9 +14,14 @@ class SettingsController
             return redirect('/dashboard');
         }
 
+        $categoryModel = new Category();
+        // Contagem total (para o card)
+        $categoriesCount = $categoryModel->countByUserId($user['id']);
+
         return view('settings/index', [
             'title'    => 'Definições - Personal Finance',
             'currency' => $user['currency'] ?? 'none',
+            'categories_count' => $categoriesCount
         ]);
     }
 }

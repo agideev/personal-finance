@@ -60,7 +60,15 @@ class ExpenseController
 
         $expenseModel = new Expense();
         $expenseModel->create($data);
-        setmessage('success', "Despesa adicionada com sucesso: +{$mt}" . "MT");
+
+        $userModel = new user();
+        $user = $userModel->find(Auth::id());
+        $currency = $user['currency'] ?? 'mzn';
+
+        setmessage(
+            'success',
+            'Despesa adicionada com sucesso: ' . format_currency($mt, $currency)
+        );
         return response(true, 'Despesa adicionada com sucesso', [], 200, url('/dashboard'));
     }
     public function edit(int $id)

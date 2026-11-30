@@ -67,10 +67,10 @@
                 <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-rose-100/40 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
-                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                   <!--  <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
                                 flex items-center justify-center shadow-lg shadow-red-500/30">
                         <i data-lucide="receipt" class="w-10 h-10 text-white"></i>
-                    </div>
+                    </div> -->
                     <p class="text-gray-600 text-lg font-medium">Nenhuma despesa cadastrada ainda.</p>
                     <p class="text-sm text-gray-400 mt-1">Comece adicionando sua primeira despesa.</p>
                     <a href="<?=url('expenses/create')?>"
@@ -91,16 +91,16 @@
                     <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
                                 hover:shadow-xl hover:shadow-red-500/10 hover:-translate-y-0.5
                                 transition-all duration-300 group">
-                        <!-- Barra lateral vermelha degradê -->
+                        <!-- Barra lateral vermelha degradê
                         <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-red-400 via-rose-500 to-red-700"></div>
-
+                            -->
                         <div class="flex items-start justify-between pl-2">
                             <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                                <!-- <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
                                             flex items-center justify-center flex-shrink-0
                                             shadow-md shadow-red-500/30 group-hover:scale-110 transition-transform duration-300">
                                     <i data-lucide="receipt" class="w-6 h-6 text-white"></i>
-                                </div>
+                                </div> -->
                                 <div>
                                     <h3 class="font-bold text-gray-800 tracking-tight"><?= htmlspecialchars($expense['category_name'] ?? 'Sem categoria') ?></h3>
                                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full ring-1 ring-red-200/60">
@@ -125,7 +125,7 @@
                         <div class="mt-4 space-y-2.5 pl-2">
                            <!-- Valor destacado -->
                             <div class="flex items-center gap-2 text-sm">
-                                <i data-lucide="tag" class="w-4 h-4 text-red-500"></i>
+                                <span class="font-extrabold text-lg text-red-500 leading-none">−</span>
                                 <span class="font-extrabold text-lg text-gray-800">
                                     <?= format_currency($expense['amount'] ?? 0, $currency ?? 'mzn') ?>
                                 </span>

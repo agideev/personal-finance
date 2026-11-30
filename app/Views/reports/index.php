@@ -78,10 +78,10 @@ $currencyCode = strtolower($currency ?? 'mzn');
                 <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-green-100/40 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
-                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                    <!-- <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
                                 flex items-center justify-center shadow-lg shadow-emerald-500/30">
                         <i data-lucide="pie-chart" class="w-10 h-10 text-white"></i>
-                    </div>
+                    </div> -->
                     <p class="text-gray-600 text-lg font-medium">Ainda não há dados para este mês.</p>
                     <p class="text-sm text-gray-400 mt-1">Adicione receitas e despesas para visualizar o relatório.</p>
                     <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -263,39 +263,36 @@ $currencyCode = strtolower($currency ?? 'mzn');
 
                     <?php if (empty($recent)): ?>
                         <div class="py-10 text-center">
-                            <i data-lucide="inbox" class="w-10 h-10 mx-auto text-gray-300"></i>
                             <p class="text-sm text-gray-400 mt-2">Sem transações para mostrar.</p>
                         </div>
                     <?php else: ?>
                         <ul class="divide-y divide-gray-100">
-                            <?php foreach ($recent as $item): ?>
-                                <?php $isIncome = ($item['kind'] === 'income'); ?>
-                                <li class="flex items-center gap-3 py-3">
-                                    <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0
-                                                <?= $isIncome
-                                                    ? 'bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 shadow-md shadow-emerald-500/30'
-                                                    : 'bg-gradient-to-br from-red-400 via-rose-500 to-red-600 shadow-md shadow-red-500/30' ?>">
-                                        <i data-lucide="<?= $isIncome ? 'arrow-up-circle' : 'arrow-down-circle' ?>" class="w-5 h-5 text-white"></i>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-sm font-semibold text-gray-800 truncate">
-                                            <?= htmlspecialchars($item['category_name'] ?: 'Sem categoria') ?>
-                                        </p>
-                                        <p class="text-xs text-gray-400 truncate">
-                                            <?= htmlspecialchars($item['description'] ?: ($isIncome ? 'Receita' : 'Despesa')) ?>
-                                        </p>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-sm font-extrabold <?= $isIncome ? 'text-emerald-600' : 'text-red-600' ?>">
-                                            <?= $isIncome ? '+' : '−' ?> <?= format_currency((int) $item['amount'], $currencyCode) ?>
-                                        </p>
-                                        <p class="text-xs text-gray-400">
-                                            <?= date('d/m/Y', strtotime($item['created_at'])) ?>
-                                        </p>
-                                    </div>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
+    <?php foreach ($recent as $item): ?>
+        <?php $isIncome = ($item['kind'] === 'income'); ?>
+        <li class="flex items-center gap-3 py-3 px-3 my-1 rounded-xl
+                   <?= $isIncome
+                       ? 'bg-emerald-50/60 hover:bg-emerald-50'
+                       : 'bg-red-50/60 hover:bg-red-50' ?>
+                   transition-colors duration-200">
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-gray-800 truncate">
+                    <?= htmlspecialchars($item['category_name'] ?: 'Sem categoria') ?>
+                </p>
+                <p class="text-xs text-gray-400 truncate">
+                    <?= htmlspecialchars($item['description'] ?: ($isIncome ? 'Receita' : 'Despesa')) ?>
+                </p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm font-extrabold <?= $isIncome ? 'text-emerald-600' : 'text-red-600' ?>">
+                    <?= $isIncome ? '+' : '−' ?> <?= format_currency((int) $item['amount'], $currencyCode) ?>
+                </p>
+                <p class="text-xs text-gray-400">
+                    <?= date('d/m/Y', strtotime($item['created_at'])) ?>
+                </p>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ul>
                     <?php endif; ?>
                 </div>
             </div>

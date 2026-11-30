@@ -64,7 +64,7 @@ $currencyFlag = $currencyInfo['flag'] ?? '';
 
                     <div class="flex items-center gap-3 flex-shrink-0">
                         <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold
-                                     text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full ring-1 ring-emerald-200/60">
+                                     text-emerald-700 px-2.5 py-1 rounded-full">
                             <?= htmlspecialchars($currencyCode) ?> · <?= htmlspecialchars($currencyName) ?>
                         </span>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all duration-300"></i>
@@ -74,8 +74,49 @@ $currencyFlag = $currencyInfo['flag'] ?? '';
                 <!-- Badge de moeda no mobile -->
                 <div class="sm:hidden mt-3 pl-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-semibold
-                                 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full ring-1 ring-emerald-200/60">
+                                 text-emerald-700 px-2.5 py-1 rounded-full">
                         <?= htmlspecialchars($currencyCode) ?> · <?= htmlspecialchars($currencyName) ?>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Card: Categorias -->
+            <a href="<?=url('categories')?>"
+               class="group relative overflow-hidden block bg-white rounded-2xl shadow-sm shadow-gray-200/50 border border-gray-100 p-5
+                      hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5
+                      transition-all duration-300">
+
+                <!-- Barra lateral degradê
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div>
+                -->
+
+                <div class="flex items-center justify-between pl-2 gap-3">
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                    flex items-center justify-center flex-shrink-0
+                                    shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="tags" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-gray-800 tracking-tight">Categorias</h3>
+                            <p class="text-xs text-gray-500 mt-0.5 truncate">Organize suas receitas e despesas por categoria</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold
+                                     text-emerald-700 px-2.5 py-1 rounded-full">
+                            <?= htmlspecialchars($categories_count) ?> cadastradas
+                        </span>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all duration-300"></i>
+                    </div>
+                </div>
+
+                <!-- Badge de categorias no mobile -->
+                <div class="sm:hidden mt-3 pl-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold
+                                 text-emerald-700 px-2.5 py-1 rounded-full">
+                        <?= htmlspecialchars($categories_count) ?> cadastradas
                     </span>
                 </div>
             </a>

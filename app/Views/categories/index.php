@@ -95,11 +95,11 @@
 
                             <div class="flex items-start justify-between pl-2">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                    <!-- <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
                                                 flex items-center justify-center flex-shrink-0
                                                 shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
                                         <i data-lucide="banknote" class="w-5 h-5 text-white"></i>
-                                    </div>
+                                    </div> -->
                                     <div>
                                         <h3 class="font-bold text-gray-800 tracking-tight text-sm"><?= htmlspecialchars($category['name']) ?></h3>
                                         <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full ring-1 ring-emerald-200/60 mt-0.5">
@@ -163,11 +163,11 @@
 
                             <div class="flex items-start justify-between pl-2">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                                    <!-- <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-red-700
                                                 flex items-center justify-center flex-shrink-0
                                                 shadow-md shadow-red-500/30 group-hover:scale-110 transition-transform duration-300">
                                         <i data-lucide="receipt" class="w-5 h-5 text-white"></i>
-                                    </div>
+                                    </div> -->
                                     <div>
                                         <h3 class="font-bold text-gray-800 tracking-tight text-sm"><?= htmlspecialchars($category['name']) ?></h3>
                                         <span class="inline-flex items-center gap-1 text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full ring-1 ring-red-200/60 mt-0.5">

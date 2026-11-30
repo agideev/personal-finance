@@ -33,157 +33,169 @@
         <!-- Cabeçalho -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
-                <h1 class="text-lg md:text-2xl font-bold text-gray-800">Dashboard Financeiro</h1>
-                <p class="text-xs md:text-sm text-gray-500 mt-0.5">Visão geral e resumo das suas finanças</p>
+                <h1 class="text-lg md:text-2xl font-bold text-gray-800">Painel Financeiro</h1>
             </div>
             <div class="grid grid-cols-3 sm:flex sm:w-auto w-full gap-3">
 
-                <!-- Botão Relatório -->
-                <a href="<?=url('reports')?>"
-                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-                          text-sm font-semibold text-white rounded-xl
-                          bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700
-                          shadow-lg shadow-emerald-600/30
-                          hover:shadow-xl hover:shadow-emerald-600/40
-                          hover:-translate-y-0.5 active:translate-y-0
-                          transition-all duration-300">
-                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                    <i data-lucide="bar-chart-3"
-                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
-                    <span class="relative z-10">Relatório</span>
-                </a>
+    <!-- Botão Relatório -->
+    <a href="<?=url('reports')?>"
+       class="relative overflow-hidden group min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2
+              px-2 py-3.5 sm:px-5 sm:py-3
+              text-xs sm:text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700
+              shadow-lg shadow-emerald-600/30
+              hover:shadow-xl hover:shadow-emerald-600/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="bar-chart-3"
+           class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
+                  group-hover:scale-110 transition-transform duration-300"></i>
+        <span class="relative z-10 truncate leading-none translate-y-[0.5px]">Relatório</span>
+    </a>
 
-                <!-- Botão Receita -->
-                <a href="<?=url('incomes/create')?>"
-                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-                          text-sm font-semibold text-white rounded-xl
-                          bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                          shadow-lg shadow-emerald-500/30
-                          hover:shadow-xl hover:shadow-emerald-500/40
-                          hover:-translate-y-0.5 active:translate-y-0
-                          transition-all duration-300">
-                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                    <i data-lucide="plus-circle"
-                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-                    <span class="relative z-10">Receita</span>
-                </a>
+    <!-- Botão Receita -->
+    <a href="<?=url('incomes/create')?>"
+       class="relative overflow-hidden group min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2
+              px-2 py-3.5 sm:px-5 sm:py-3
+              text-xs sm:text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+              shadow-lg shadow-emerald-500/30
+              hover:shadow-xl hover:shadow-emerald-500/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="plus-circle"
+           class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
+                  group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+        <span class="relative z-10 truncate leading-none translate-y-[0.5px]">Receita</span>
+    </a>
 
-                <!-- Botão Despesa -->
-                <a href="<?=url('expenses/create')?>"
-                   class="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-5 py-3
-                          text-sm font-semibold text-white rounded-xl
-                          bg-gradient-to-br from-red-500 via-rose-600 to-red-700
-                          shadow-lg shadow-red-500/30
-                          hover:shadow-xl hover:shadow-red-500/40
-                          hover:-translate-y-0.5 active:translate-y-0
-                          transition-all duration-300">
-                    <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
-                    <i data-lucide="minus-circle"
-                       class="w-[22px] h-[22px] relative z-10 group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
-                    <span class="relative z-10">Despesa</span>
-                </a>
-            </div>
+    <!-- Botão Despesa -->
+    <a href="<?=url('expenses/create')?>"
+       class="relative overflow-hidden group min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2
+              px-2 py-3.5 sm:px-5 sm:py-3
+              text-xs sm:text-sm font-semibold text-white rounded-xl
+              bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+              shadow-lg shadow-red-500/30
+              hover:shadow-xl hover:shadow-red-500/40
+              hover:-translate-y-0.5 active:translate-y-0
+              transition-all duration-300">
+        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <i data-lucide="minus-circle"
+           class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
+                  group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
+        <span class="relative z-10 truncate leading-none translate-y-[0.5px]">Despesa</span>
+    </a>
+</div>
         </div>
 
         <!-- Cards de resumo -->
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Saldo (NEUTRO) -->
+            <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
+                        bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
+                        shadow-lg shadow-slate-500/30
+                        hover:shadow-xl hover:shadow-slate-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
 
-    <!-- Saldo (NEUTRO) -->
-    <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
-                bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
-                shadow-lg shadow-slate-500/30
-                hover:shadow-xl hover:shadow-slate-500/40
-                hover:-translate-y-1 transition-all duration-300
-                group">
-        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
+                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                            ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
+                </div>
+                <div class="relative z-10 min-w-0 flex-1">
+                    <p class="text-sm text-slate-100/90 font-medium tracking-wide">Saldo Disponível</p>
+                    <!-- Saldo -->
+                    <p class="text-xl md:text-2xl font-extrabold <?= $balance >= 0 ? 'text-white' : 'text-red-300' ?> drop-shadow-sm whitespace-nowrap"
+                       title="<?= format_currency($balance, $currency) ?>"
+                       data-count-to="<?= (float) $balance ?>"
+                       data-currency="<?= htmlspecialchars($currency) ?>">
+                        <?= format_currency($balance, $currency) ?>
+                    </p>
 
-        <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                    ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
-            <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
-        </div>
-        <div class="relative z-10 min-w-0 flex-1">
-            <p class="text-sm text-slate-100/90 font-medium tracking-wide">Saldo Disponível</p>
-            <p class="text-xl md:text-2xl font-extrabold <?= $balance >= 0 ? 'text-white' : 'text-red-300' ?> drop-shadow-sm whitespace-nowrap"
-               title="<?= format_currency($balance, $currency) ?>">
-                <?= format_currency($balance, $currency) ?>
-            </p>
-        </div>
-    </div>
-
-    <!-- Receitas (VERDE) -->
-    <div class="relative overflow-hidden rounded-2xl p-6
-                bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                shadow-lg shadow-emerald-500/30
-                hover:shadow-xl hover:shadow-emerald-500/40
-                hover:-translate-y-1 transition-all duration-300
-                group">
-        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 flex items-center gap-3">
-            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                        ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
-                <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
+                </div>
             </div>
-            <div class="min-w-0 flex-1">
-                <p class="text-sm text-emerald-50/90 font-medium tracking-wide">Receitas</p>
-                <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
-                   title="<?= format_currency($sumIncomes, $currency) ?>">
-                    <?= format_currency($sumIncomes, $currency) ?>
-                </p>
+
+            <!-- Receitas (VERDE) -->
+            <div class="relative overflow-hidden rounded-2xl p-6
+                        bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                        shadow-lg shadow-emerald-500/30
+                        hover:shadow-xl hover:shadow-emerald-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-emerald-50/90 font-medium tracking-wide">Receitas</p>
+                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                           title="<?= format_currency($sumIncomes, $currency) ?>"
+                           data-count-to="<?= (float) $sumIncomes ?>"
+                           data-currency="<?= htmlspecialchars($currency) ?>">
+                            <?= format_currency($sumIncomes, $currency) ?>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botão "Ver" abaixo, alinhado à direita -->
+                <div class="relative z-10 flex justify-end mt-4">
+                    <a href="<?=url('incomes')?>"
+                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                              flex items-center gap-1
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              ring-1 ring-white/20 transition-all duration-300">
+                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Despesas (VERMELHO) -->
+            <div class="relative overflow-hidden rounded-2xl p-6
+                        bg-gradient-to-br from-red-500 via-rose-600 to-red-700
+                        shadow-lg shadow-red-500/30
+                        hover:shadow-xl hover:shadow-red-500/40
+                        hover:-translate-y-1 transition-all duration-300
+                        group">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                                ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-red-50/90 font-medium tracking-wide">Despesas</p>
+                        <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
+                           title="<?= format_currency($sumExpenses, $currency) ?>"
+                           data-count-to="<?= (float) $sumExpenses ?>"
+                           data-currency="<?= htmlspecialchars($currency) ?>">
+                            <?= format_currency($sumExpenses, $currency) ?>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botão "Ver" abaixo, alinhado à direita -->
+                <div class="relative z-10 flex justify-end mt-4">
+                    <a href="<?=url('expenses')?>"
+                       class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
+                              flex items-center gap-1
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              ring-1 ring-white/20 transition-all duration-300">
+                        Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
             </div>
         </div>
-
-        <!-- Botão "Ver" abaixo, alinhado à direita -->
-        <div class="relative z-10 flex justify-end mt-4">
-            <a href="<?=url('incomes')?>"
-               class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
-                      flex items-center gap-1
-                      bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
-                      ring-1 ring-white/20 transition-all duration-300">
-                Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </div>
-
-    <!-- Despesas (VERMELHO) -->
-    <div class="relative overflow-hidden rounded-2xl p-6
-                bg-gradient-to-br from-red-500 via-rose-600 to-red-700
-                shadow-lg shadow-red-500/30
-                hover:shadow-xl hover:shadow-red-500/40
-                hover:-translate-y-1 transition-all duration-300
-                group">
-        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 flex items-center gap-3">
-            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
-                        ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
-                <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-                <p class="text-sm text-red-50/90 font-medium tracking-wide">Despesas</p>
-                <p class="text-xl md:text-2xl font-extrabold text-white drop-shadow-sm whitespace-nowrap"
-                   title="<?= format_currency($sumExpenses, $currency) ?>">
-                    <?= format_currency($sumExpenses, $currency) ?>
-                </p>
-            </div>
-        </div>
-
-        <!-- Botão "Ver" abaixo, alinhado à direita -->
-        <div class="relative z-10 flex justify-end mt-4">
-            <a href="<?=url('expenses')?>"
-               class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
-                      flex items-center gap-1
-                      bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
-                      ring-1 ring-white/20 transition-all duration-300">
-                Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </div>
-</div>
 
         <!-- Gráfico -->
         <div class="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-4 md:p-6
@@ -436,4 +448,125 @@ document.addEventListener('DOMContentLoaded', function () {
             lucide.createIcons();
         }
     });
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ===== Cópia das regras do PHP =====
+    const CURRENCIES = {
+        mzn: { symbol: 'MT' },
+        usd: { symbol: '$'  },
+        eur: { symbol: '€'  },
+        brl: { symbol: 'R$' },
+        zar: { symbol: 'R'  },
+        gbp: { symbol: '£'  },
+        aoa: { symbol: 'Kz' },
+        cve: { symbol: '$'  },
+    };
+
+    const CONFIG = {
+        mzn: { position: 'after',  space: true,  thousand_sep: ' ' },
+        aoa: { position: 'after',  space: true,  thousand_sep: ' ' },
+        cve: { position: 'before', space: false, special: 'integer_symbol' },
+        eur: { position: 'after',  space: true,  thousand_sep: '.' },
+        brl: { position: 'before', space: true,  thousand_sep: '.' },
+        usd: { position: 'before', space: false, thousand_sep: ',' },
+        gbp: { position: 'before', space: false, thousand_sep: ',' },
+        zar: { position: 'before', space: false, thousand_sep: ' ' },
+    };
+    // ===================================
+
+    function formatThousands(amount, sep) {
+        const n = Math.trunc(Math.abs(amount));
+        const s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+        return (amount < 0 ? '-' : '') + s;
+    }
+
+    // Espelho de format_currency() do PHP
+    function formatCurrency(amount, code) {
+        code   = String(code || 'mzn').toLowerCase();
+        amount = Math.trunc(Number(amount)) || 0;
+
+        const info = CURRENCIES[code];
+        const cfg  = CONFIG[code] || { position: 'before', space: true, thousand_sep: '.' };
+
+        // Caso especial CVE
+        if (cfg.special === 'integer_symbol') {
+            return formatThousands(amount, '.');
+        }
+
+        const formatted = formatThousands(amount, cfg.thousand_sep);
+
+        if (!info) return formatted;
+
+        const space = cfg.space ? ' ' : '';
+        return cfg.position === 'before'
+            ? info.symbol + space + formatted
+            : formatted + space + info.symbol;
+    }
+
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    function animateCount(el) {
+        const target   = parseInt(el.dataset.countTo || '0', 10);
+        const currency = el.dataset.currency || 'mzn';
+
+        if (prefersReducedMotion || target === 0) {
+            el.textContent = formatCurrency(target, currency);
+            return;
+        }
+
+        const duration = 1200;
+        const start    = performance.now();
+
+        function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased    = easeOutCubic(progress);
+            const current  = Math.round(target * eased);
+
+            el.textContent = formatCurrency(current, currency);
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = formatCurrency(target, currency);
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    function init() {
+        const elements = document.querySelectorAll('[data-count-to]');
+        if (!elements.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            elements.forEach(animateCount);
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        elements.forEach((el) => observer.observe(el));
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>

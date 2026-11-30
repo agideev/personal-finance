@@ -442,11 +442,11 @@ function message(): ?string
     $config = $configs[$type] ?? $default;
 
     return <<<HTML
-    <div class="relative overflow-hidden flex items-start gap-3 w-full mb-4 p-4 rounded-2xl border backdrop-blur-sm shadow-lg {$config['class']}"
+    <div class="relative overflow-hidden flex items-start gap-3 w-full mb-4 p-4 rounded-2xl border backdrop-blur_ex-sm shadow-lg {$config['class']}"
          role="alert" data-flash-message>
         <!-- Detalhe decorativo (bolha) -->
-        <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-white/30 blur-2xl pointer-events-none"></div>
+        <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-white/40 blur_ex-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-white/30 blur_ex-2xl pointer-events-none"></div>
 
         <!-- Ícone em container premium -->
         <div class="relative z-10 flex-shrink-0 w-10 h-10 rounded-xl {$config['icon_class']} shadow-md

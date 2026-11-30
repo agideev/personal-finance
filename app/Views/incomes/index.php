@@ -67,10 +67,10 @@
                 <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-green-100/40 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10">
-                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                    <!-- <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
                                 flex items-center justify-center shadow-lg shadow-emerald-500/30">
                         <i data-lucide="banknote" class="w-10 h-10 text-white"></i>
-                    </div>
+                    </div> -->
                     <p class="text-gray-600 text-lg font-medium">Nenhuma receita cadastrada ainda.</p>
                     <p class="text-sm text-gray-400 mt-1">Comece adicionando sua primeira receita.</p>
                     <a href="<?=url('incomes/create')?>"
@@ -91,16 +91,17 @@
                     <div class="relative overflow-hidden bg-white rounded-2xl shadow-md shadow-gray-200/50 border border-gray-100 p-5
                                 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-0.5
                                 transition-all duration-300 group">
-                        <!-- Barra lateral verde degradê -->
+                        <!-- Barra lateral verde degradê
                         <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-green-400 via-emerald-500 to-teal-600"></div>
+                        -->
 
                         <div class="flex items-start justify-between pl-2">
                             <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
+                                <!-- <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
                                             flex items-center justify-center flex-shrink-0
                                             shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
                                     <i data-lucide="banknote" class="w-6 h-6 text-white"></i>
-                                </div>
+                                </div> -->
                                 <div>
                                     <h3 class="font-bold text-gray-800 tracking-tight"><?= htmlspecialchars($income['category_name'] ?? 'Sem categoria') ?></h3>
                                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full ring-1 ring-emerald-200/60">
@@ -124,12 +125,12 @@
 
                         <div class="mt-4 space-y-2.5 pl-2">
                             <!-- Valor destacado -->
-                            <div class="flex items-center gap-2 text-sm">
-                                <i data-lucide="tag" class="w-4 h-4 text-emerald-500"></i>
-                                <span class="font-extrabold text-lg text-gray-800">
-                                    <?= format_currency($income['amount'] ?? 0, $currency ?? 'mzn') ?>
-                                </span>
-                            </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <span class="font-extrabold text-lg text-emerald-500">+</span>
+                                    <span class="font-extrabold text-lg text-gray-800">
+                                        <?= format_currency($income['amount'] ?? 0, $currency ?? 'mzn') ?>
+                                    </span>
+                                </div>
 
                             <!-- Descrição -->
                             <?php if (!empty($income['description'])): ?>

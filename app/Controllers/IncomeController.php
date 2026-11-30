@@ -59,7 +59,16 @@ class IncomeController
 
         $incomeModel = new Income();
         $incomeModel->create($data);
-        setmessage('success', "Receita adicionada com sucesso: +{$mt}" . "MT");
+
+        $userModel = new user();
+        $user = $userModel->find(Auth::id());
+        $currency = $user['currency'] ?? 'mzn';
+
+        setmessage(
+            'success',
+            'Receita adicionada com sucesso: + ' . format_currency($mt, $currency)
+        );
+
         return response(true, 'Receita adicionada com sucesso', [], 200, url('/dashboard'));
     }
     public function edit(int $id)

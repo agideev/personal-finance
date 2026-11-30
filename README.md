@@ -2,7 +2,7 @@
 
 A personal finance management system developed to help users track income, expenses, and categories in a simple, organized, and secure way.
 
-**Version:** `v1.2.0`
+**Version:** `v1.2.1`
 
 ---
 

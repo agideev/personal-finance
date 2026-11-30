@@ -50,14 +50,14 @@
                     Despesas
                 </a>
 
-                <a href="<?= url('categories') ?>"
+                <!-- <a href="<?= url('categories') ?>"
                    class="group px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2
                           <?= $isActive('categories')
                               ? 'text-white bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-600 shadow-md shadow-purple-500/30'
                               : 'text-gray-600 hover:text-purple-700 hover:bg-white/80' ?>">
                     <i data-lucide="tags" class="w-[18px] h-[18px]"></i>
                     Categorias
-                </a>
+                </a> -->
             </nav>
 
             <!-- Área de autenticação / Perfil -->

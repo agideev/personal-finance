@@ -8,8 +8,8 @@
 ?>
 
 <!-- Conteúdo da página -->
-<div class="min-h-screen p-4 md:p-8">
-    <div class="w-full mx-auto">
+<div class="min-h-screen p-4 md:p-8 max-md:p-0">
+    <div class="w-full mx-auto max-md:px-0">
 
         <!-- Mensagem do sistema -->
         <?php if ($message = message()): ?>
@@ -17,7 +17,7 @@
         <?php endif; ?>
 
         <!-- Linha superior: Configurações (esquerda) -->
-        <div class="flex justify-start mb-4">
+        <div class="flex justify-start mb-4 max-md:px-4 max-md:pt-4">
             <a href="<?=url('settings')?>"
                class="group inline-flex items-center gap-2 px-4 py-2
                       text-sm font-semibold text-gray-700 bg-white
@@ -25,13 +25,16 @@
                       shadow-sm hover:shadow-md hover:border-gray-300 hover:bg-gray-50
                       hover:-translate-y-0.5 active:translate-y-0
                       transition-all duration-300">
-                <i data-lucide="settings" class="w-[18px] h-[18px] text-gray-500 group-hover:text-gray-700 group-hover:rotate-90 transition-all duration-300"></i>
-                <span>Configurações</span>
+
+                <i data-lucide="settings"
+                   class="w-[18px] h-[18px] text-gray-500 group-hover:text-gray-700 group-hover:rotate-90 transition-all duration-300"></i>
+
+                <span class="hidden md:inline">Configurações</span>
             </a>
         </div>
 
         <!-- Cabeçalho -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 max-md:px-4">
             <div>
                 <h1 class="text-lg md:text-2xl font-bold text-gray-800">Painel Financeiro</h1>
             </div>
@@ -47,7 +50,7 @@
               hover:shadow-xl hover:shadow-emerald-600/40
               hover:-translate-y-0.5 active:translate-y-0
               transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <!-- <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 pointer-events-none"></div> -->
         <i data-lucide="bar-chart-3"
            class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
                   group-hover:scale-110 transition-transform duration-300"></i>
@@ -64,7 +67,7 @@
               hover:shadow-xl hover:shadow-emerald-500/40
               hover:-translate-y-0.5 active:translate-y-0
               transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <!-- <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur_remove-xl pointer-events-none"></div> -->
         <i data-lucide="plus-circle"
            class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
                   group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
@@ -81,7 +84,7 @@
               hover:shadow-xl hover:shadow-red-500/40
               hover:-translate-y-0.5 active:translate-y-0
               transition-all duration-300">
-        <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur-xl pointer-events-none"></div>
+        <!-- <div class="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-white/15 blur_remove-xl pointer-events-none"></div> -->
         <i data-lucide="minus-circle"
            class="lucide-icon block w-[18px] h-[18px] sm:w-[22px] sm:h-[22px] flex-shrink-0 relative z-10
                   group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
@@ -92,7 +95,7 @@
 
         <!-- Cards de resumo -->
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 max-md:gap-4 max-md:mb-6 max-md:px-4">
             <!-- Saldo (NEUTRO) -->
             <div class="relative overflow-hidden rounded-2xl p-6 flex items-center gap-4
                         bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800
@@ -100,10 +103,10 @@
                         hover:shadow-xl hover:shadow-slate-500/40
                         hover:-translate-y-1 transition-all duration-300
                         group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur_remove-2xl pointer-events-none"></div>
+                <!-- <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-slate-300/20 blur_remove-2xl pointer-events-none"></div> -->
 
-                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur_remove-sm flex items-center justify-center flex-shrink-0
                             ring-1 ring-white/25 group-hover:scale-110 transition-transform duration-300">
                     <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
                 </div>
@@ -127,11 +130,11 @@
                         hover:shadow-xl hover:shadow-emerald-500/40
                         hover:-translate-y-1 transition-all duration-300
                         group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur_remove-2xl pointer-events-none"></div>
+                <!-- <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-lime-300/20 blur_remove-2xl pointer-events-none"></div> -->
 
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur_remove-sm flex items-center justify-center flex-shrink-0
                                 ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
                         <i data-lucide="arrow-up-circle" class="w-6 h-6 text-white"></i>
                     </div>
@@ -151,7 +154,7 @@
                     <a href="<?=url('incomes')?>"
                        class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
                               flex items-center gap-1
-                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur_remove-sm
                               ring-1 ring-white/20 transition-all duration-300">
                         Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
@@ -165,11 +168,11 @@
                         hover:shadow-xl hover:shadow-red-500/40
                         hover:-translate-y-1 transition-all duration-300
                         group">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur_remove-2xl pointer-events-none"></div>
+                <!-- <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-rose-300/20 blur_remove-2xl pointer-events-none"></div> -->
 
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur_remove-sm flex items-center justify-center flex-shrink-0
                                 ring-1 ring-white/30 group-hover:scale-110 transition-transform duration-300">
                         <i data-lucide="arrow-down-circle" class="w-6 h-6 text-white"></i>
                     </div>
@@ -189,7 +192,7 @@
                     <a href="<?=url('expenses')?>"
                        class="flex-shrink-0 whitespace-nowrap text-sm text-white/90 hover:text-white font-semibold
                               flex items-center gap-1
-                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm
+                              bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full backdrop-blur_remove-sm
                               ring-1 ring-white/20 transition-all duration-300">
                         Ver <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
@@ -199,21 +202,21 @@
 
         <!-- Gráfico -->
         <div class="relative overflow-hidden bg-white rounded-2xl shadow-lg shadow-gray-200/60 border border-gray-100 p-4 md:p-6
-                    hover:shadow-xl hover:shadow-gray-200/80 transition-all duration-300">
+                    hover:shadow-xl hover:shadow-gray-200/80 transition-all duration-300 max-md:rounded-none max-md:border-0 max-md:shadow-none max-md:p-4 max-md:bg-white">
 
             <!-- Detalhe decorativo superior (barra degradê) -->
             <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500"></div>
 
             <!-- Cabeçalho com Título e Botões de Navegação -->
-            <div class="flex items-center justify-between mb-5">
-                <div class="flex items-center gap-3">
+            <div class="flex items-center justify-between mb-5 max-md:mb-3">
+                <div class="flex items-center gap-3 max-md:gap-2">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600
-                                flex items-center justify-center shadow-md shadow-emerald-500/30">
-                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-white"></i>
+                                flex items-center justify-center shadow-md shadow-emerald-500/30 max-md:w-8 max-md:h-8">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-white max-md:w-4 max-md:h-4"></i>
                     </div>
                     <div>
-                        <h2 class="text-lg font-bold text-gray-800 tracking-tight">Evolução Mensal</h2>
-                        <p class="text-xs text-gray-400 font-medium">Receitas vs Despesas</p>
+                        <h2 class="text-lg font-bold text-gray-800 tracking-tight max-md:text-base">Evolução Mensal</h2>
+                        <p class="text-xs text-gray-400 font-medium max-md:text-[11px]">Receitas vs Despesas</p>
                     </div>
                 </div>
 
@@ -223,7 +226,7 @@
                         class="p-2 rounded-lg border border-gray-200 text-gray-600
                                hover:bg-gradient-to-br hover:from-emerald-50 hover:to-green-50 hover:border-emerald-200 hover:text-emerald-600
                                active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed
-                               transition-all duration-200 shadow-sm">
+                               transition-all duration-200 shadow-sm max-md:p-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -233,7 +236,7 @@
                         class="p-2 rounded-lg border border-gray-200 text-gray-600
                                hover:bg-gradient-to-br hover:from-emerald-50 hover:to-green-50 hover:border-emerald-200 hover:text-emerald-600
                                active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed
-                               transition-all duration-200 shadow-sm">
+                               transition-all duration-200 shadow-sm max-md:p-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -243,13 +246,13 @@
 
             <!-- Container do Gráfico (sem scrollbar visível) -->
             <div id="chartScrollContainer" class="w-full overflow-hidden scroll-smooth">
-                <div class="min-w-[650px] md:min-w-full h-72 md:h-80">
+                <div class="min-w-[650px] md:min-w-full h-72 md:h-80 max-md:h-56">
                     <canvas id="financeChart"></canvas>
                 </div>
             </div>
 
             <!-- Rodapé decorativo com legenda -->
-            <div class="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-gray-100">
+            <div class="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-gray-100 max-md:mt-2 max-md:pt-2 max-md:border-t-0">
                 <div class="flex items-center gap-2">
                     <span class="w-3 h-3 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 shadow-sm shadow-emerald-500/40"></span>
                     <span class="text-xs font-medium text-gray-500">Receitas</span>
